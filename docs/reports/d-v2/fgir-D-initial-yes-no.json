@@ -1,0 +1,344 @@
+{
+  "schema_version": "fgir-yes-no-group-response-v1",
+  "assignment": "D",
+  "stage": "initial",
+  "baseline_sha256": {
+    "val": "6652e8beaecd83d19cff125f2b966f2f2c59e77620e070800d3ad2b9eea16631",
+    "train": "4e06e7c046252dd5c605194f1c15fad470bc46758ac4688556f277a564e56603"
+  },
+  "exported_at": "2026-11-30T13:12:04.378Z",
+  "total_groups": 33,
+  "answered_groups": 33,
+  "answers": [
+    {
+      "sample_id": "semantic:2556392380_ee57514233#4",
+      "task_code": "V03",
+      "split": "val",
+      "assigned_to": "D",
+      "image_sha256": "87863ab1ab3f67e442f5fec864976c0655ad2da1f4399d85bcbe93a91a6406b5",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:2178095150_436b035741#3",
+      "task_code": "V07",
+      "split": "val",
+      "assigned_to": "D",
+      "image_sha256": "5d7256e78236f9eaac90649da2e05d5748116f4cc6616f299008ad02c2bb0f57",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:2061944672_0383e65c8a#2",
+      "task_code": "V11",
+      "split": "val",
+      "assigned_to": "D",
+      "image_sha256": "118337b00f9d195d7bc44b436077a4d1761294d6b0059ad6fd17500a664f53eb",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:3535768334_a3924bcccd#1",
+      "task_code": "V15",
+      "split": "val",
+      "assigned_to": "D",
+      "image_sha256": "2da3738980b163a1e45502f3f7084d73784b3ac43323350570688cb8d79d2b24",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:3425685827_03683e8e5a#4",
+      "task_code": "V19",
+      "split": "val",
+      "assigned_to": "D",
+      "image_sha256": "913646e4b1e9ec83a473b8b20a181125c472009873077c73cb8eb02d59899b1a",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:1355935187_2c99648138#3",
+      "task_code": "V23",
+      "split": "val",
+      "assigned_to": "D",
+      "image_sha256": "f54e1f79f0a624c3ef21c69162a1b7ecbf80f05a15df2d4775e1f2da059a135f",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:2402793046_3385554e81#0",
+      "task_code": "V27",
+      "split": "val",
+      "assigned_to": "D",
+      "image_sha256": "a288e976b203f615318acf936e600680922e79f120bca4610b8169db9feae573",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:3708172446_4034ddc5f6#1",
+      "task_code": "T003",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "67f84e562fda019ed79c2d51f8b90c1e07843acc516d01500666d475f04b9208",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:2255332561_3375897ff0#0",
+      "task_code": "T007",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "8b8b2a8d5303244fa9290d1725a19f0f4cf386adcdf12077cb4b70c48f6c9afc",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:3395173129_f0ac0a1ed4#3",
+      "task_code": "T011",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "47de676f402ef1f514b9381424491d0ca0988787393526ba4b64605ba5fcb0c1",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:3631474374_e40764d153#2",
+      "task_code": "T015",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "d83200cf7955238042ff4055600a1d018677e8b955a4356c475fa12d6abc502d",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:2363419943_717e6b119d#1",
+      "task_code": "T019",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "417edc81fda742ea0d9d08f52069842379fb177421a16d76e55a6894dfd2b191",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:3122606953_a979dd3d33#0",
+      "task_code": "T023",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "fa1f56d4412027c14c71b319f967273b37065e972b69ec6e58133233c92fd96f",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:290982269_79fc9f36dc#2",
+      "task_code": "T027",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "313156c63a03eb75c5b2c114f3ffdf767917076a43a2dc96e44e10dc3d774cc4",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:3211029717_2affe6bbd5#2",
+      "task_code": "T031",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "ab37ff882aac4af13844633f811c0f48ae9703f6f2dc4e65178588cfee2c1192",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:3352871762_c9e88592d3#1",
+      "task_code": "T035",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "59f5d422da02b643d11cc80ffc7685983772b4d11409d478002c16a8f8331f08",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:3462512074_2b4db1ffd6#1",
+      "task_code": "T039",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "2796f8ee1f1e4afffe7c5bd1da9dbbb1fc1ed841a8bbad652f8d3807e275f07e",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:2825540754_5e0c13e6b8#0",
+      "task_code": "T043",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "92d641da3f86c765780704038330031c88d4684644af10c997c31bc84a5a5b4d",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:1394599090_fe0ba238f0#0",
+      "task_code": "T047",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "7cbebbb461ba4265b68218b392ffd6e4db6b03f55a824fff73f63a862d0f74f8",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:2244171992_a4beb04d8e#0",
+      "task_code": "T051",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "40d661fa8d6676000c17bee0bc1e0a12d13a57c8ec5dea890d9ac39c96bb820f",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:1398613231_18de248606#1",
+      "task_code": "T055",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "1efee9a98d7ffb1f43b73ddd9bf65b7cbc0b08777393ed4528cf705463b0d293",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:3571193625_835da90c5e#1",
+      "task_code": "T059",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "21ddef8eb4de4425b9cd54adce1bca66d64f96bf7afb6b4030545f8d357a7e55",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:109738763_90541ef30d#3",
+      "task_code": "T063",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "e3a1475329a7c6b96ce9500934da0cb5fe48650f7f6af59abed277d6bf8a5ae0",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:2211593099_4a4f1c85d2#3",
+      "task_code": "T067",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "65de21020d8c67d8ac8c6da274dc2ab8d2d24686745b9d3fe2323a1fbe8f9b6b",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:3320154278_c67e01b8d1#1",
+      "task_code": "T071",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "a265b0102965a6f319fb112739f021d3027f8cc4225c920e0cf3aac6eeb89dd1",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:316577571_27a0e0253e#3",
+      "task_code": "T075",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "d23d31c494f3fc53ade5b92728d4ed67566ed1a3b38ce5ea358b724441ec83af",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:944374205_fd3e69bfca#4",
+      "task_code": "T079",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "e9bd1c4e0dfdeee15670db08e54f4c31b17a571fcc89871023ee7e3cb649858e",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:2540360421_f7c2401da8#2",
+      "task_code": "T083",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "e0818d6a8d7140bf92ef81c19cfe60106fce94ab266ffa5ec0aaf64e13154623",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:3549614763_42f34f3d1e#0",
+      "task_code": "T087",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "7b3b5ce6de3070e14ed83b5ab36fd29ec52f0ed6e5a5de8a32329baf7b2d7345",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:3683644335_b70bed1d83#4",
+      "task_code": "T091",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "54868e10963428d3589456cab8c8a639c95d715f207dbe0b45c313b5df875ff9",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:2326879311_555ebef188#1",
+      "task_code": "T095",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "c261370b84529164b6901f5c1a815258c6af6c9a3414ea87b3431ec1606654bc",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:2858903676_6278f07ee3#4",
+      "task_code": "T099",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "48814644e44957d99f4658b28de8c2ba51eb41807bb98b10eb723b589a483342",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    },
+    {
+      "sample_id": "semantic:2261257940_449b6e6c91#2",
+      "task_code": "ST03",
+      "split": "train",
+      "assigned_to": "D",
+      "image_sha256": "b845472629d8c59841a7c9681a6d8b8822d61c5f1b4dc3db9e8e69f5b9437905",
+      "question_id": "group",
+      "prompt": "这组的原句、解析和候选都通过下列检查吗？",
+      "answer": "yes"
+    }
+  ]
+}
