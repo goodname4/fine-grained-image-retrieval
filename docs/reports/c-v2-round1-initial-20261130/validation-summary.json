@@ -1,0 +1,149 @@
+{
+  "schema_version": "fgir-round1-c-submission-validation-v1",
+  "member": "C",
+  "annotator": "宋福岩",
+  "stage": "initial",
+  "date": "2026-11-30",
+  "baseline_package_zip": "fgir-human-operation-20261030-v1.zip",
+  "baseline_package_sha256": "2d790753c84a81be5b40578c56505ebf110f8612fa4353114182d3233438f031",
+  "files": {
+    "val": {
+      "path": "docs/reports/c-v2-round1-initial-20261130/initial_C_宋福岩_val_20261130_r01.jsonl",
+      "bytes": 387746,
+      "sha256": "e26b2e51a836cf0ea79ac2854e2f439a726d90e88f955d7b7f1d100941e550e8",
+      "baseline_sha256": "6652e8beaecd83d19cff125f2b966f2f2c59e77620e070800d3ad2b9eea16631",
+      "total_rows": 33,
+      "c_human_reviewed_count": 8,
+      "c_human_reviewed_sample_ids": [
+        "semantic:3541483943_9776baee7c#0",
+        "semantic:3386953179_84c2d7922f#3",
+        "semantic:2123932281_1a4fd38455#0",
+        "semantic:2192333873_2a0cbe849d#2",
+        "semantic:3549140234_e99b07c739#1",
+        "semantic:2266144051_614b2d62b0#0",
+        "semantic:1056249424_ef2a2e041c#3",
+        "semantic:3532098999_4e07a0a17e#0"
+      ],
+      "non_c_modified_count": 0,
+      "validate_semantics_draft": {
+        "schema_version": "fgir-semantic-audit-v1",
+        "purpose": "draft",
+        "data_kind": "real",
+        "sample_count": 33,
+        "source_image_count": 33,
+        "splits": {
+          "val": 33
+        },
+        "review_status": {
+          "annotated": 33
+        },
+        "source_visual_labels": {
+          "uncertain": 8,
+          "supported": 25
+        },
+        "records_without_entities": 0,
+        "records_without_variants": 0,
+        "unit_count": 13,
+        "variant_types": {
+          "minimal_edit": 13,
+          "true_addition": 30,
+          "false_addition": 30,
+          "paraphrase": 29
+        },
+        "variant_visual_labels": {
+          "uncertain": 35,
+          "supported": 34,
+          "contradicted": 33
+        },
+        "phenomena": {
+          "attribute_binding": 6,
+          "false_addition": 60,
+          "paraphrase": 29,
+          "relation_direction": 7
+        },
+        "samples_sha256": "e26b2e51a836cf0ea79ac2854e2f439a726d90e88f955d7b7f1d100941e550e8",
+        "source_manifest_sha256": "a7f7d25d5017fdb62c150885da7bc3de3a8aea1dd2e40fc06d1da3ea6296dc0d",
+        "image_bytes_checked": true,
+        "limitation": "Structural checks do not establish semantic equivalence or visual truth. Review identities are attestations, not authentication."
+      }
+    },
+    "train": {
+      "path": "docs/reports/c-v2-round1-initial-20261130/initial_C_宋福岩_train_20261130_r01.jsonl",
+      "bytes": 1219220,
+      "sha256": "b11db96b00fc65951a75c8c5e4bcf145da2b49dac6633387da709bf2de6afed2",
+      "baseline_sha256": "4e06e7c046252dd5c605194f1c15fad470bc46758ac4688556f277a564e56603",
+      "total_rows": 106,
+      "c_human_reviewed_count": 26,
+      "c_human_reviewed_sample_ids": [
+        "semantic:3487419819_e3f89444ce#0",
+        "semantic:3484842724_ef1124c87a#4",
+        "semantic:1287064529_aa4e4f3c31#0",
+        "semantic:859620561_de417cac1e#0",
+        "semantic:3463922449_f6040a2931#4",
+        "semantic:2769605231_dae8b30201#4",
+        "semantic:3638577494_fe55f7b4cb#0",
+        "semantic:2088120475_d6318364f5#4",
+        "semantic:2650568697_ffb79bf2ea#1",
+        "semantic:2456907314_49bc4591c4#4",
+        "semantic:3150252702_828a570d46#2",
+        "semantic:3516299821_8f0375d221#0",
+        "semantic:2623247254_3bfc795121#4",
+        "semantic:340425915_490293058f#2",
+        "semantic:2751466788_4fab701cc3#3",
+        "semantic:1527297882_dededc7891#3",
+        "semantic:374176648_ba4b88c221#3",
+        "semantic:3335370208_460fc19bfa#3",
+        "semantic:2453318633_550228acd4#0",
+        "semantic:101654506_8eb26cfb60#2",
+        "semantic:501684722_0f20c4e704#2",
+        "semantic:2419591925_1038c6c570#1",
+        "semantic:2144049642_070cf541b4#1",
+        "semantic:1406010299_5755339f08#3",
+        "semantic:3649387275_75295baa28#0",
+        "semantic:1799188614_b5189728ba#3"
+      ],
+      "non_c_modified_count": 0,
+      "validate_semantics_draft": {
+        "schema_version": "fgir-semantic-audit-v1",
+        "purpose": "draft",
+        "data_kind": "real",
+        "sample_count": 106,
+        "source_image_count": 106,
+        "splits": {
+          "train": 106
+        },
+        "review_status": {
+          "annotated": 106
+        },
+        "source_visual_labels": {
+          "uncertain": 14,
+          "supported": 92
+        },
+        "records_without_entities": 0,
+        "records_without_variants": 0,
+        "unit_count": 39,
+        "variant_types": {
+          "paraphrase": 95,
+          "true_addition": 100,
+          "false_addition": 100,
+          "minimal_edit": 39
+        },
+        "variant_visual_labels": {
+          "uncertain": 128,
+          "supported": 114,
+          "contradicted": 92
+        },
+        "phenomena": {
+          "paraphrase": 95,
+          "false_addition": 200,
+          "attribute_binding": 16,
+          "relation_direction": 23
+        },
+        "samples_sha256": "b11db96b00fc65951a75c8c5e4bcf145da2b49dac6633387da709bf2de6afed2",
+        "source_manifest_sha256": "a7f7d25d5017fdb62c150885da7bc3de3a8aea1dd2e40fc06d1da3ea6296dc0d",
+        "image_bytes_checked": true,
+        "limitation": "Structural checks do not establish semantic equivalence or visual truth. Review identities are attestations, not authentication."
+      }
+    }
+  }
+}
