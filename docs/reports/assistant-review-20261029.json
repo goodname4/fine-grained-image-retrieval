@@ -1,0 +1,298 @@
+{
+  "date": "2026-10-29",
+  "reviewer_kind": "assistant",
+  "independent_review": false,
+  "human_gold_count": 0,
+  "reviewed_images": 130,
+  "reviewed_variants": 427,
+  "reviewed_units": 43,
+  "splits": {
+    "val": {
+      "schema_version": "fgir-assistant-visual-review-v1",
+      "split": "val",
+      "source_count": 30,
+      "source_labels": {
+        "uncertain": 7,
+        "supported": 23
+      },
+      "variant_count": 99,
+      "assistant_accept_count": 51,
+      "assistant_exclude_count": 31,
+      "assistant_uncertain_count": 17,
+      "screened_source_count": 23,
+      "screened_variant_types": {
+        "paraphrase": 15,
+        "true_addition": 14,
+        "false_addition": 14,
+        "minimal_edit": 1
+      },
+      "screened_phenomena": {
+        "paraphrase": 15,
+        "false_addition": 28,
+        "attribute_binding": 1
+      },
+      "screened_unit_count": 1,
+      "human_gold_count": 0,
+      "independent_review": false,
+      "parse_completeness_certified": false,
+      "input_sha256": "22836bdf3d942502efa03a05dfcf3b7c62e738d0e82a33d9181c0e21686273ef",
+      "audit": {
+        "schema_version": "fgir-semantic-audit-v1",
+        "purpose": "draft",
+        "data_kind": "real",
+        "sample_count": 30,
+        "source_image_count": 30,
+        "splits": {
+          "val": 30
+        },
+        "review_status": {
+          "annotated": 30
+        },
+        "source_visual_labels": {
+          "uncertain": 7,
+          "supported": 23
+        },
+        "records_without_entities": 0,
+        "records_without_variants": 0,
+        "unit_count": 10,
+        "variant_types": {
+          "minimal_edit": 10,
+          "true_addition": 30,
+          "false_addition": 30,
+          "paraphrase": 29
+        },
+        "variant_visual_labels": {
+          "uncertain": 41,
+          "supported": 32,
+          "contradicted": 26
+        },
+        "phenomena": {
+          "attribute_binding": 6,
+          "false_addition": 60,
+          "paraphrase": 29,
+          "relation_direction": 4
+        },
+        "samples_sha256": "db062a7b71c809941945dd27daffa54507e686786dea6030407fc4a1992c4a4a",
+        "source_manifest_sha256": "a7f7d25d5017fdb62c150885da7bc3de3a8aea1dd2e40fc06d1da3ea6296dc0d",
+        "image_bytes_checked": true,
+        "limitation": "Structural checks do not establish semantic equivalence or visual truth. Review identities are attestations, not authentication."
+      },
+      "files": {
+        "assistant-decisions.jsonl": "7eef7c99b8653c35bb7255a255e46df7d01cc53bfa6de27c1277654f925f9556",
+        "exclusions.jsonl": "8c6632a870ea2c5d20c5d908fc65ceb7c516a88c560787d859d775a1932dd57a",
+        "samples.assistant-screened.jsonl": "0d4ab6a4c81f555e9dc248461a3212f85149f215cffed287cdce4633245fea96",
+        "samples.work.jsonl": "db062a7b71c809941945dd27daffa54507e686786dea6030407fc4a1992c4a4a"
+      },
+      "notice": "Single assistant review only. No human identity, formal eval gold, training release or independent review created."
+    },
+    "train": {
+      "schema_version": "fgir-assistant-visual-review-v1",
+      "split": "train",
+      "source_count": 100,
+      "source_labels": {
+        "uncertain": 14,
+        "supported": 86
+      },
+      "variant_count": 328,
+      "assistant_accept_count": 149,
+      "assistant_exclude_count": 109,
+      "assistant_uncertain_count": 70,
+      "screened_source_count": 86,
+      "screened_variant_types": {
+        "paraphrase": 45,
+        "true_addition": 45,
+        "false_addition": 45,
+        "minimal_edit": 3
+      },
+      "screened_phenomena": {
+        "paraphrase": 45,
+        "false_addition": 90,
+        "attribute_binding": 3
+      },
+      "screened_unit_count": 3,
+      "human_gold_count": 0,
+      "independent_review": false,
+      "parse_completeness_certified": false,
+      "input_sha256": "172b81be5da199434a00262d44868d1af90fea9d40f652ab64805990d36687bf",
+      "audit": {
+        "schema_version": "fgir-semantic-audit-v1",
+        "purpose": "draft",
+        "data_kind": "real",
+        "sample_count": 100,
+        "source_image_count": 100,
+        "splits": {
+          "train": 100
+        },
+        "review_status": {
+          "annotated": 100
+        },
+        "source_visual_labels": {
+          "uncertain": 14,
+          "supported": 86
+        },
+        "records_without_entities": 0,
+        "records_without_variants": 0,
+        "unit_count": 33,
+        "variant_types": {
+          "paraphrase": 95,
+          "true_addition": 100,
+          "false_addition": 100,
+          "minimal_edit": 33
+        },
+        "variant_visual_labels": {
+          "uncertain": 144,
+          "supported": 108,
+          "contradicted": 76
+        },
+        "phenomena": {
+          "paraphrase": 95,
+          "false_addition": 200,
+          "attribute_binding": 16,
+          "relation_direction": 17
+        },
+        "samples_sha256": "901fb639e2b18d021fc9f19086939e5ae37632f5e7cec70f580f66411d1391c8",
+        "source_manifest_sha256": "a7f7d25d5017fdb62c150885da7bc3de3a8aea1dd2e40fc06d1da3ea6296dc0d",
+        "image_bytes_checked": true,
+        "limitation": "Structural checks do not establish semantic equivalence or visual truth. Review identities are attestations, not authentication."
+      },
+      "files": {
+        "assistant-decisions.jsonl": "59bd690b2f6781650f687d5e58b7d5d405ac4459e22e0a5dd12d09f419f6d694",
+        "exclusions.jsonl": "69b477a9f4911ec405058d281a47f387f067e2e62e8d5349c989d7e2be3476da",
+        "samples.assistant-screened.jsonl": "031cc1381c692eafdeaf0102fd11d3b1270b6e0f653a8c74cae27bbb58934499",
+        "samples.work.jsonl": "901fb639e2b18d021fc9f19086939e5ae37632f5e7cec70f580f66411d1391c8"
+      },
+      "notice": "Single assistant review only. No human identity, formal eval gold, training release or independent review created."
+    }
+  },
+  "semantic_tests": {
+    "ran": 36,
+    "passed": 36,
+    "failures": 0
+  },
+  "val_formal_gate": {
+    "output": "artifacts/assistant-review-20261029-v1/formal-val-coverage",
+    "schema_version": "fgir-semantic-review-coverage-v1",
+    "data_kind": "real",
+    "status": "WAITING_HUMAN",
+    "samples_sha256": "f4e9b96a17da2ee3f55449bf0f65bc244475c6b19bfd45af694bcf590a32f5e3",
+    "source_manifest_sha256": "a7f7d25d5017fdb62c150885da7bc3de3a8aea1dd2e40fc06d1da3ea6296dc0d",
+    "expected_source_count": 30,
+    "source_image_count": 30,
+    "independently_reviewed_record_count": 0,
+    "pending_record_count": 30,
+    "phenomena": {
+      "attribute_binding": {
+        "variant_count": 0,
+        "source_image_count": 0
+      },
+      "relation_direction": {
+        "variant_count": 0,
+        "source_image_count": 0
+      },
+      "paraphrase": {
+        "variant_count": 0,
+        "source_image_count": 0
+      },
+      "false_addition": {
+        "variant_count": 0,
+        "source_image_count": 0
+      }
+    },
+    "variant_types": {},
+    "gaps": [
+      "no reviewed coverage: attribute_binding",
+      "no reviewed coverage: relation_direction",
+      "no reviewed coverage: paraphrase",
+      "no reviewed coverage: false_addition",
+      "30 source records need independent review, correction or documented exclusion",
+      "reviewed true/false addition controls incomplete"
+    ],
+    "assignments": {
+      "A": 8,
+      "B": 8,
+      "C": 7,
+      "D": 7
+    },
+    "source_review_status": {
+      "annotated": 30
+    },
+    "source_annotator_kind": {
+      "assistant": 30
+    },
+    "variant_visual_labels": {
+      "uncertain": 41,
+      "supported": 32,
+      "contradicted": 26
+    },
+    "not_applicable_count": 0,
+    "human_coverage_signoff_required": true,
+    "notice": "Counts and review attestations are structural evidence only; humans must assess adequacy, exclusions and semantics."
+  },
+  "train_formal_gate": {
+    "schema_version": "fgir-semantic-train-release-v1",
+    "data_kind": "real",
+    "status": "BLOCKED",
+    "missing": [
+      "at least two verified source images required",
+      "shared verified minimal edits with exactly one linked unit required for N1/N2",
+      "verified paraphrases required for shared N2/N3 exposure"
+    ],
+    "input_sha256": "031cc1381c692eafdeaf0102fd11d3b1270b6e0f653a8c74cae27bbb58934499",
+    "source_manifest_sha256": "a7f7d25d5017fdb62c150885da7bc3de3a8aea1dd2e40fc06d1da3ea6296dc0d",
+    "input_count": 86,
+    "accepted_count": 0,
+    "excluded_count": 86,
+    "variant_types": {},
+    "linked_edit_phenomena": {},
+    "digest_contract": "semantic_dataset_sha256 = SHA-256 of exact immutable samples.jsonl bytes; release.json binds all members",
+    "review_notice": "Identity fields are attestations. Export cannot authenticate humans or certify image semantics."
+  },
+  "decisions_file": "docs/reports/assistant-review-20261029/decisions-v2.jsonl",
+  "decisions_sha256": "941ccd62d7ff161912305d719d6a812943166d87c398521301ede2b14ccf0d5c",
+  "decision_codebook": {
+    "E": "equivalent supported paraphrase",
+    "P": "equivalent but visual source uncertain",
+    "S": "supported changed text",
+    "C": "contradicted changed text",
+    "U": "uncertain visual/semantic evidence",
+    "X": "unnatural/ill-formed or selectionally defective",
+    "M": "paraphrase loses/adds/changes meaning",
+    "N": "not a valid matched binding contrast",
+    "Q": "equivalent text mistakenly proposed as minimal edit"
+  },
+  "input_sha256": {
+    "pilot-val-candidates-v2": "22836bdf3d942502efa03a05dfcf3b7c62e738d0e82a33d9181c0e21686273ef",
+    "train-candidates-v1": "172b81be5da199434a00262d44868d1af90fea9d40f652ab64805990d36687bf"
+  },
+  "evidence_root": "artifacts/assistant-review-20261029-v2",
+  "notice": "Actual visual decisions by a single assistant. No fake human identity or formal results.",
+  "integrity": {
+    "reviewed_images": 130,
+    "reviewed_variants": 427,
+    "reviewed_units": 43,
+    "repaired_components": 4,
+    "all_new_reviews_assistant": true,
+    "independent_review": false,
+    "human_gold_count": 0,
+    "original_inputs_unchanged": true,
+    "draft_image_bytes_checked": true,
+    "formal_train_or_eval_created": false
+  },
+  "formal_freeze_gate": {
+    "rejected": true,
+    "reason": "not independently reviewed: semantic:2883907436_82bf4a36b8#3",
+    "output_exists": false
+  },
+  "component_repairs": 4,
+  "current_val_dir": "data/semantic/pilot-val-assistant-reviewed-v3",
+  "current_train_dir": "data/semantic/train-assistant-reviewed-v2",
+  "package": {
+    "path": "dist/fgir-assistant-reviewed-20261029-v2.zip",
+    "bytes": 33346588,
+    "sha256": "726192101e748b1fe0fd1e88ee57e35c55c698058b2058ce2d0f399947ed1137",
+    "crc_ok": true,
+    "member_count": 297,
+    "reviewer_kind": "assistant",
+    "human_gold_count": 0
+  }
+}

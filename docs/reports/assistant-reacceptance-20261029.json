@@ -1,0 +1,1376 @@
+{
+  "date": "2026-10-29",
+  "reviewer_kind": "assistant",
+  "independent_human_review": false,
+  "scope": "Acceptance only: no algorithm, real-label, training or frozen-protocol changes",
+  "tests": {
+    "ran": 188,
+    "passed": 187,
+    "skipped": 1,
+    "failed": 0,
+    "seconds": 54.291
+  },
+  "data_audit": {
+    "val": {
+      "work_count": 30,
+      "screened_count": 23,
+      "work_variant_count": 99,
+      "work_unit_count": 10,
+      "source_labels": {
+        "uncertain": 7,
+        "supported": 23
+      },
+      "screened_variants": 44,
+      "screened_variant_types": {
+        "paraphrase": 15,
+        "true_addition": 14,
+        "false_addition": 14,
+        "minimal_edit": 1
+      },
+      "screened_units": 1,
+      "component_word_fractions": [
+        0.8333333333333334
+      ],
+      "source_unchanged": true,
+      "assistant_only": true,
+      "all_file_hashes_match": true,
+      "draft_audits": {
+        "samples.work.jsonl": {
+          "schema_version": "fgir-semantic-audit-v1",
+          "purpose": "draft",
+          "data_kind": "real",
+          "sample_count": 30,
+          "source_image_count": 30,
+          "splits": {
+            "val": 30
+          },
+          "review_status": {
+            "annotated": 30
+          },
+          "source_visual_labels": {
+            "uncertain": 7,
+            "supported": 23
+          },
+          "records_without_entities": 0,
+          "records_without_variants": 0,
+          "unit_count": 10,
+          "variant_types": {
+            "minimal_edit": 10,
+            "true_addition": 30,
+            "false_addition": 30,
+            "paraphrase": 29
+          },
+          "variant_visual_labels": {
+            "uncertain": 41,
+            "supported": 32,
+            "contradicted": 26
+          },
+          "phenomena": {
+            "attribute_binding": 6,
+            "false_addition": 60,
+            "paraphrase": 29,
+            "relation_direction": 4
+          },
+          "samples_sha256": "db062a7b71c809941945dd27daffa54507e686786dea6030407fc4a1992c4a4a",
+          "source_manifest_sha256": "a7f7d25d5017fdb62c150885da7bc3de3a8aea1dd2e40fc06d1da3ea6296dc0d",
+          "image_bytes_checked": true,
+          "limitation": "Structural checks do not establish semantic equivalence or visual truth. Review identities are attestations, not authentication."
+        },
+        "samples.assistant-screened.jsonl": {
+          "schema_version": "fgir-semantic-audit-v1",
+          "purpose": "draft",
+          "data_kind": "real",
+          "sample_count": 23,
+          "source_image_count": 23,
+          "splits": {
+            "val": 23
+          },
+          "review_status": {
+            "annotated": 23
+          },
+          "source_visual_labels": {
+            "supported": 23
+          },
+          "records_without_entities": 0,
+          "records_without_variants": 4,
+          "unit_count": 1,
+          "variant_types": {
+            "paraphrase": 15,
+            "true_addition": 14,
+            "false_addition": 14,
+            "minimal_edit": 1
+          },
+          "variant_visual_labels": {
+            "supported": 29,
+            "contradicted": 15
+          },
+          "phenomena": {
+            "paraphrase": 15,
+            "false_addition": 28,
+            "attribute_binding": 1
+          },
+          "samples_sha256": "0d4ab6a4c81f555e9dc248461a3212f85149f215cffed287cdce4633245fea96",
+          "source_manifest_sha256": "a7f7d25d5017fdb62c150885da7bc3de3a8aea1dd2e40fc06d1da3ea6296dc0d",
+          "image_bytes_checked": true,
+          "limitation": "Structural checks do not establish semantic equivalence or visual truth. Review identities are attestations, not authentication."
+        }
+      }
+    },
+    "train": {
+      "work_count": 100,
+      "screened_count": 86,
+      "work_variant_count": 328,
+      "work_unit_count": 33,
+      "source_labels": {
+        "uncertain": 14,
+        "supported": 86
+      },
+      "screened_variants": 138,
+      "screened_variant_types": {
+        "paraphrase": 45,
+        "true_addition": 45,
+        "false_addition": 45,
+        "minimal_edit": 3
+      },
+      "screened_units": 3,
+      "component_word_fractions": [
+        0.6666666666666666,
+        0.7142857142857143,
+        0.7894736842105263
+      ],
+      "source_unchanged": true,
+      "assistant_only": true,
+      "all_file_hashes_match": true,
+      "draft_audits": {
+        "samples.work.jsonl": {
+          "schema_version": "fgir-semantic-audit-v1",
+          "purpose": "draft",
+          "data_kind": "real",
+          "sample_count": 100,
+          "source_image_count": 100,
+          "splits": {
+            "train": 100
+          },
+          "review_status": {
+            "annotated": 100
+          },
+          "source_visual_labels": {
+            "uncertain": 14,
+            "supported": 86
+          },
+          "records_without_entities": 0,
+          "records_without_variants": 0,
+          "unit_count": 33,
+          "variant_types": {
+            "paraphrase": 95,
+            "true_addition": 100,
+            "false_addition": 100,
+            "minimal_edit": 33
+          },
+          "variant_visual_labels": {
+            "uncertain": 144,
+            "supported": 108,
+            "contradicted": 76
+          },
+          "phenomena": {
+            "paraphrase": 95,
+            "false_addition": 200,
+            "attribute_binding": 16,
+            "relation_direction": 17
+          },
+          "samples_sha256": "901fb639e2b18d021fc9f19086939e5ae37632f5e7cec70f580f66411d1391c8",
+          "source_manifest_sha256": "a7f7d25d5017fdb62c150885da7bc3de3a8aea1dd2e40fc06d1da3ea6296dc0d",
+          "image_bytes_checked": true,
+          "limitation": "Structural checks do not establish semantic equivalence or visual truth. Review identities are attestations, not authentication."
+        },
+        "samples.assistant-screened.jsonl": {
+          "schema_version": "fgir-semantic-audit-v1",
+          "purpose": "draft",
+          "data_kind": "real",
+          "sample_count": 86,
+          "source_image_count": 86,
+          "splits": {
+            "train": 86
+          },
+          "review_status": {
+            "annotated": 86
+          },
+          "source_visual_labels": {
+            "supported": 86
+          },
+          "records_without_entities": 0,
+          "records_without_variants": 15,
+          "unit_count": 3,
+          "variant_types": {
+            "paraphrase": 45,
+            "true_addition": 45,
+            "false_addition": 45,
+            "minimal_edit": 3
+          },
+          "variant_visual_labels": {
+            "supported": 90,
+            "contradicted": 48
+          },
+          "phenomena": {
+            "paraphrase": 45,
+            "false_addition": 90,
+            "attribute_binding": 3
+          },
+          "samples_sha256": "031cc1381c692eafdeaf0102fd11d3b1270b6e0f653a8c74cae27bbb58934499",
+          "source_manifest_sha256": "a7f7d25d5017fdb62c150885da7bc3de3a8aea1dd2e40fc06d1da3ea6296dc0d",
+          "image_bytes_checked": true,
+          "limitation": "Structural checks do not establish semantic equivalence or visual truth. Review identities are attestations, not authentication."
+        }
+      }
+    }
+  },
+  "board_and_parser": {
+    "boards": {
+      "pilot-val-assistant-reviewed-v3": {
+        "count": 30,
+        "embedded_records_exact": true,
+        "per_record_image_binding_exact": true
+      },
+      "train-assistant-reviewed-v2": {
+        "count": 100,
+        "embedded_records_exact": true,
+        "per_record_image_binding_exact": true
+      }
+    },
+    "parser_predictions_equal_pre_review_generation": true,
+    "parser_sample_count": 30
+  },
+  "package_audit": {
+    "sha256": "726192101e748b1fe0fd1e88ee57e35c55c698058b2058ce2d0f399947ed1137",
+    "crc_ok": true,
+    "bound_members": 297,
+    "all_member_hashes_match": true,
+    "human_gold_count": 0
+  },
+  "formal_gates": {
+    "freeze": {
+      "rejected": true,
+      "reason": "not independently reviewed: semantic:2883907436_82bf4a36b8#3",
+      "output_exists": false
+    },
+    "train": {
+      "schema_version": "fgir-semantic-train-release-v1",
+      "data_kind": "real",
+      "status": "BLOCKED",
+      "missing": [
+        "at least two verified source images required",
+        "shared verified minimal edits with exactly one linked unit required for N1/N2",
+        "verified paraphrases required for shared N2/N3 exposure"
+      ],
+      "input_sha256": "031cc1381c692eafdeaf0102fd11d3b1270b6e0f653a8c74cae27bbb58934499",
+      "source_manifest_sha256": "a7f7d25d5017fdb62c150885da7bc3de3a8aea1dd2e40fc06d1da3ea6296dc0d",
+      "input_count": 86,
+      "accepted_count": 0,
+      "excluded_count": 86,
+      "variant_types": {},
+      "linked_edit_phenomena": {},
+      "exclusions": [
+        {
+          "sample_id": "semantic:222369445_5b6af347dd#3",
+          "source_image_id": "222369445_5b6af347dd",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3487419819_e3f89444ce#0",
+          "source_image_id": "3487419819_e3f89444ce",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3708172446_4034ddc5f6#1",
+          "source_image_id": "3708172446_4034ddc5f6",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:406248253_27b5eba25a#0",
+          "source_image_id": "406248253_27b5eba25a",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3360876049_9047edeab9#2",
+          "source_image_id": "3360876049_9047edeab9",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3484842724_ef1124c87a#4",
+          "source_image_id": "3484842724_ef1124c87a",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:2255332561_3375897ff0#0",
+          "source_image_id": "2255332561_3375897ff0",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:2602415701_7674eb19e4#3",
+          "source_image_id": "2602415701_7674eb19e4",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:2325816912_b3bb41cdbb#0",
+          "source_image_id": "2325816912_b3bb41cdbb",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:1287064529_aa4e4f3c31#0",
+          "source_image_id": "1287064529_aa4e4f3c31",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3336374196_f6eaca542f#4",
+          "source_image_id": "3336374196_f6eaca542f",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:2427558437_3e839056d7#3",
+          "source_image_id": "2427558437_3e839056d7",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3631474374_e40764d153#2",
+          "source_image_id": "3631474374_e40764d153",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:2086678529_b3301c2d71#1",
+          "source_image_id": "2086678529_b3301c2d71",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3405942945_f4af2934a6#4",
+          "source_image_id": "3405942945_f4af2934a6",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:2808870080_4ea4f3327e#2",
+          "source_image_id": "2808870080_4ea4f3327e",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:2769605231_dae8b30201#4",
+          "source_image_id": "2769605231_dae8b30201",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3122606953_a979dd3d33#0",
+          "source_image_id": "3122606953_a979dd3d33",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:1022454428_b6b660a67b#1",
+          "source_image_id": "1022454428_b6b660a67b",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:2921793132_ef19f1dd44#2",
+          "source_image_id": "2921793132_ef19f1dd44",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3638577494_fe55f7b4cb#0",
+          "source_image_id": "3638577494_fe55f7b4cb",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:290982269_79fc9f36dc#2",
+          "source_image_id": "290982269_79fc9f36dc",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3543294190_0037c59607#1",
+          "source_image_id": "3543294190_0037c59607",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3613375729_d0b3c41556#0",
+          "source_image_id": "3613375729_d0b3c41556",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3211029717_2affe6bbd5#2",
+          "source_image_id": "3211029717_2affe6bbd5",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3682428916_69ce66d375#0",
+          "source_image_id": "3682428916_69ce66d375",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3151860914_46e30cd5ea#4",
+          "source_image_id": "3151860914_46e30cd5ea",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:2650568697_ffb79bf2ea#1",
+          "source_image_id": "2650568697_ffb79bf2ea",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3352871762_c9e88592d3#1",
+          "source_image_id": "3352871762_c9e88592d3",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3547313700_39368b9a2f#2",
+          "source_image_id": "3547313700_39368b9a2f",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3600403707_527aa0596e#1",
+          "source_image_id": "3600403707_527aa0596e",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3462512074_2b4db1ffd6#1",
+          "source_image_id": "3462512074_2b4db1ffd6",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:2866529477_7e0c053ebc#4",
+          "source_image_id": "2866529477_7e0c053ebc",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3126981064_1e803c3d7f#1",
+          "source_image_id": "3126981064_1e803c3d7f",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3150252702_828a570d46#2",
+          "source_image_id": "3150252702_828a570d46",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:2825540754_5e0c13e6b8#0",
+          "source_image_id": "2825540754_5e0c13e6b8",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:2097398349_ff178b3f1b#2",
+          "source_image_id": "2097398349_ff178b3f1b",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:2092419948_eea8001d0f#2",
+          "source_image_id": "2092419948_eea8001d0f",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:1394599090_fe0ba238f0#0",
+          "source_image_id": "1394599090_fe0ba238f0",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:47870024_73a4481f7d#1",
+          "source_image_id": "47870024_73a4481f7d",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:2623247254_3bfc795121#4",
+          "source_image_id": "2623247254_3bfc795121",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:2244171992_a4beb04d8e#0",
+          "source_image_id": "2244171992_a4beb04d8e",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:2297471897_3419605c16#1",
+          "source_image_id": "2297471897_3419605c16",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3522749949_fb615cee47#4",
+          "source_image_id": "3522749949_fb615cee47",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:340425915_490293058f#2",
+          "source_image_id": "340425915_490293058f",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:1398613231_18de248606#1",
+          "source_image_id": "1398613231_18de248606",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3493000349_81c540e828#4",
+          "source_image_id": "3493000349_81c540e828",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3216901052_269ace7b3c#1",
+          "source_image_id": "3216901052_269ace7b3c",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:2751466788_4fab701cc3#3",
+          "source_image_id": "2751466788_4fab701cc3",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3571193625_835da90c5e#1",
+          "source_image_id": "3571193625_835da90c5e",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3281611946_f42deed2e1#2",
+          "source_image_id": "3281611946_f42deed2e1",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:1527297882_dededc7891#3",
+          "source_image_id": "1527297882_dededc7891",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:109738763_90541ef30d#3",
+          "source_image_id": "109738763_90541ef30d",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3677239603_95865a9073#4",
+          "source_image_id": "3677239603_95865a9073",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3033210806_3ffc0a231a#0",
+          "source_image_id": "3033210806_3ffc0a231a",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:374176648_ba4b88c221#3",
+          "source_image_id": "374176648_ba4b88c221",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:2211593099_4a4f1c85d2#3",
+          "source_image_id": "2211593099_4a4f1c85d2",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3649802021_8a689bc153#0",
+          "source_image_id": "3649802021_8a689bc153",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3323528927_7b21081271#3",
+          "source_image_id": "3323528927_7b21081271",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3335370208_460fc19bfa#3",
+          "source_image_id": "3335370208_460fc19bfa",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3320154278_c67e01b8d1#1",
+          "source_image_id": "3320154278_c67e01b8d1",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3613030730_0b28b079ba#2",
+          "source_image_id": "3613030730_0b28b079ba",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:282116218_7fd7583d6e#4",
+          "source_image_id": "282116218_7fd7583d6e",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:2453318633_550228acd4#0",
+          "source_image_id": "2453318633_550228acd4",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:316577571_27a0e0253e#3",
+          "source_image_id": "316577571_27a0e0253e",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:236518934_c62a133077#2",
+          "source_image_id": "236518934_c62a133077",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:101654506_8eb26cfb60#2",
+          "source_image_id": "101654506_8eb26cfb60",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:944374205_fd3e69bfca#4",
+          "source_image_id": "944374205_fd3e69bfca",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:485738889_c2a00876a6#0",
+          "source_image_id": "485738889_c2a00876a6",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3536561454_e75993d903#1",
+          "source_image_id": "3536561454_e75993d903",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:501684722_0f20c4e704#2",
+          "source_image_id": "501684722_0f20c4e704",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:2540360421_f7c2401da8#2",
+          "source_image_id": "2540360421_f7c2401da8",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:2637510448_4521cf6f29#2",
+          "source_image_id": "2637510448_4521cf6f29",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3569284680_44fef444ef#0",
+          "source_image_id": "3569284680_44fef444ef",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3549614763_42f34f3d1e#0",
+          "source_image_id": "3549614763_42f34f3d1e",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:613030608_4355e007c7#4",
+          "source_image_id": "613030608_4355e007c7",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:2353119813_685bace18e#2",
+          "source_image_id": "2353119813_685bace18e",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:2144049642_070cf541b4#1",
+          "source_image_id": "2144049642_070cf541b4",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3683644335_b70bed1d83#4",
+          "source_image_id": "3683644335_b70bed1d83",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3388094307_5a83be64a5#3",
+          "source_image_id": "3388094307_5a83be64a5",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3321063116_4e5deeac83#4",
+          "source_image_id": "3321063116_4e5deeac83",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:1406010299_5755339f08#3",
+          "source_image_id": "1406010299_5755339f08",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:2326879311_555ebef188#1",
+          "source_image_id": "2326879311_555ebef188",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3415809168_af9dabdba5#2",
+          "source_image_id": "3415809168_af9dabdba5",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:3424927725_c4d1fcfac3#2",
+          "source_image_id": "3424927725_c4d1fcfac3",
+          "reason": "assistant annotations are not verified default training supervision"
+        },
+        {
+          "sample_id": "semantic:2858903676_6278f07ee3#4",
+          "source_image_id": "2858903676_6278f07ee3",
+          "reason": "assistant annotations are not verified default training supervision"
+        }
+      ],
+      "digest_contract": "semantic_dataset_sha256 = SHA-256 of exact immutable samples.jsonl bytes; release.json binds all members",
+      "review_notice": "Identity fields are attestations. Export cannot authenticate humans or certify image semantics."
+    }
+  },
+  "findings": [
+    {
+      "id": "B-generation-rejection-count",
+      "priority": "P2",
+      "file": "src/fgir/semantic_generation.py",
+      "line": 521,
+      "status": "open",
+      "evidence": [
+        {
+          "directory": "data\\semantic\\pilot-val-candidates-v2",
+          "mismatched_samples": 19,
+          "reported_total": 60,
+          "actual_total": 79,
+          "differences": [
+            {
+              "sample_id": "semantic:2883907436_82bf4a36b8#3",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:3088922727_4bdf2ccc94#2",
+              "reported": 2,
+              "actual": 4
+            },
+            {
+              "sample_id": "semantic:3386953179_84c2d7922f#3",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:2178095150_436b035741#3",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:2483792149_a9b4ffecec#4",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:2123932281_1a4fd38455#0",
+              "reported": 2,
+              "actual": 1
+            },
+            {
+              "sample_id": "semantic:2061944672_0383e65c8a#2",
+              "reported": 2,
+              "actual": 6
+            },
+            {
+              "sample_id": "semantic:2574194729_1f099647ee#0",
+              "reported": 2,
+              "actual": 1
+            },
+            {
+              "sample_id": "semantic:93922153_8d831f7f01#0",
+              "reported": 2,
+              "actual": 1
+            },
+            {
+              "sample_id": "semantic:2192333873_2a0cbe849d#2",
+              "reported": 2,
+              "actual": 5
+            },
+            {
+              "sample_id": "semantic:2356574282_5078f08b58#2",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:3618504267_d7eaa495d0#1",
+              "reported": 2,
+              "actual": 4
+            },
+            {
+              "sample_id": "semantic:3549140234_e99b07c739#1",
+              "reported": 2,
+              "actual": 4
+            },
+            {
+              "sample_id": "semantic:3694219419_a7a83d4886#3",
+              "reported": 2,
+              "actual": 5
+            },
+            {
+              "sample_id": "semantic:1355935187_2c99648138#3",
+              "reported": 2,
+              "actual": 1
+            },
+            {
+              "sample_id": "semantic:282131366_5f9a39c43c#0",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:3435015880_eda46ff50f#4",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:2402793046_3385554e81#0",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:2502935765_a0ae1fa7be#1",
+              "reported": 2,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "directory": "data\\semantic\\train-candidates-v1",
+          "mismatched_samples": 70,
+          "reported_total": 200,
+          "actual_total": 292,
+          "differences": [
+            {
+              "sample_id": "semantic:2046222127_a6f300e202#1",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:222369445_5b6af347dd#3",
+              "reported": 2,
+              "actual": 4
+            },
+            {
+              "sample_id": "semantic:3487419819_e3f89444ce#0",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:3708172446_4034ddc5f6#1",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:406248253_27b5eba25a#0",
+              "reported": 2,
+              "actual": 6
+            },
+            {
+              "sample_id": "semantic:3360876049_9047edeab9#2",
+              "reported": 2,
+              "actual": 4
+            },
+            {
+              "sample_id": "semantic:3484842724_ef1124c87a#4",
+              "reported": 2,
+              "actual": 4
+            },
+            {
+              "sample_id": "semantic:2255332561_3375897ff0#0",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:2602415701_7674eb19e4#3",
+              "reported": 2,
+              "actual": 6
+            },
+            {
+              "sample_id": "semantic:3395173129_f0ac0a1ed4#3",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:3336374196_f6eaca542f#4",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:2427558437_3e839056d7#3",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:3631474374_e40764d153#2",
+              "reported": 2,
+              "actual": 1
+            },
+            {
+              "sample_id": "semantic:2086678529_b3301c2d71#1",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:3463922449_f6040a2931#4",
+              "reported": 2,
+              "actual": 1
+            },
+            {
+              "sample_id": "semantic:2363419943_717e6b119d#1",
+              "reported": 2,
+              "actual": 1
+            },
+            {
+              "sample_id": "semantic:2769605231_dae8b30201#4",
+              "reported": 2,
+              "actual": 5
+            },
+            {
+              "sample_id": "semantic:3122606953_a979dd3d33#0",
+              "reported": 2,
+              "actual": 9
+            },
+            {
+              "sample_id": "semantic:1022454428_b6b660a67b#1",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:2921793132_ef19f1dd44#2",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:3638577494_fe55f7b4cb#0",
+              "reported": 2,
+              "actual": 4
+            },
+            {
+              "sample_id": "semantic:290982269_79fc9f36dc#2",
+              "reported": 2,
+              "actual": 1
+            },
+            {
+              "sample_id": "semantic:3613375729_d0b3c41556#0",
+              "reported": 2,
+              "actual": 0
+            },
+            {
+              "sample_id": "semantic:2088120475_d6318364f5#4",
+              "reported": 2,
+              "actual": 4
+            },
+            {
+              "sample_id": "semantic:3682428916_69ce66d375#0",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:2650568697_ffb79bf2ea#1",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:3352871762_c9e88592d3#1",
+              "reported": 2,
+              "actual": 5
+            },
+            {
+              "sample_id": "semantic:3547313700_39368b9a2f#2",
+              "reported": 2,
+              "actual": 1
+            },
+            {
+              "sample_id": "semantic:3600403707_527aa0596e#1",
+              "reported": 2,
+              "actual": 1
+            },
+            {
+              "sample_id": "semantic:2456907314_49bc4591c4#4",
+              "reported": 2,
+              "actual": 4
+            },
+            {
+              "sample_id": "semantic:3126981064_1e803c3d7f#1",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:3150252702_828a570d46#2",
+              "reported": 2,
+              "actual": 4
+            },
+            {
+              "sample_id": "semantic:2825540754_5e0c13e6b8#0",
+              "reported": 2,
+              "actual": 1
+            },
+            {
+              "sample_id": "semantic:2092419948_eea8001d0f#2",
+              "reported": 2,
+              "actual": 5
+            },
+            {
+              "sample_id": "semantic:3516299821_8f0375d221#0",
+              "reported": 2,
+              "actual": 5
+            },
+            {
+              "sample_id": "semantic:1394599090_fe0ba238f0#0",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:47870024_73a4481f7d#1",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:2623247254_3bfc795121#4",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:2244171992_a4beb04d8e#0",
+              "reported": 2,
+              "actual": 4
+            },
+            {
+              "sample_id": "semantic:3522749949_fb615cee47#4",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:1398613231_18de248606#1",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:3493000349_81c540e828#4",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:2751466788_4fab701cc3#3",
+              "reported": 2,
+              "actual": 4
+            },
+            {
+              "sample_id": "semantic:3281611946_f42deed2e1#2",
+              "reported": 2,
+              "actual": 9
+            },
+            {
+              "sample_id": "semantic:1527297882_dededc7891#3",
+              "reported": 2,
+              "actual": 1
+            },
+            {
+              "sample_id": "semantic:109738763_90541ef30d#3",
+              "reported": 2,
+              "actual": 1
+            },
+            {
+              "sample_id": "semantic:3033210806_3ffc0a231a#0",
+              "reported": 2,
+              "actual": 4
+            },
+            {
+              "sample_id": "semantic:374176648_ba4b88c221#3",
+              "reported": 2,
+              "actual": 5
+            },
+            {
+              "sample_id": "semantic:2211593099_4a4f1c85d2#3",
+              "reported": 2,
+              "actual": 5
+            },
+            {
+              "sample_id": "semantic:3649802021_8a689bc153#0",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:3323528927_7b21081271#3",
+              "reported": 2,
+              "actual": 5
+            },
+            {
+              "sample_id": "semantic:3335370208_460fc19bfa#3",
+              "reported": 2,
+              "actual": 4
+            },
+            {
+              "sample_id": "semantic:3320154278_c67e01b8d1#1",
+              "reported": 2,
+              "actual": 1
+            },
+            {
+              "sample_id": "semantic:3613030730_0b28b079ba#2",
+              "reported": 2,
+              "actual": 1
+            },
+            {
+              "sample_id": "semantic:282116218_7fd7583d6e#4",
+              "reported": 2,
+              "actual": 1
+            },
+            {
+              "sample_id": "semantic:316577571_27a0e0253e#3",
+              "reported": 2,
+              "actual": 4
+            },
+            {
+              "sample_id": "semantic:236518934_c62a133077#2",
+              "reported": 2,
+              "actual": 4
+            },
+            {
+              "sample_id": "semantic:944374205_fd3e69bfca#4",
+              "reported": 2,
+              "actual": 5
+            },
+            {
+              "sample_id": "semantic:485738889_c2a00876a6#0",
+              "reported": 2,
+              "actual": 5
+            },
+            {
+              "sample_id": "semantic:501684722_0f20c4e704#2",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:2540360421_f7c2401da8#2",
+              "reported": 2,
+              "actual": 4
+            },
+            {
+              "sample_id": "semantic:3569284680_44fef444ef#0",
+              "reported": 2,
+              "actual": 6
+            },
+            {
+              "sample_id": "semantic:3549614763_42f34f3d1e#0",
+              "reported": 2,
+              "actual": 4
+            },
+            {
+              "sample_id": "semantic:2353119813_685bace18e#2",
+              "reported": 2,
+              "actual": 1
+            },
+            {
+              "sample_id": "semantic:2144049642_070cf541b4#1",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:3683644335_b70bed1d83#4",
+              "reported": 2,
+              "actual": 4
+            },
+            {
+              "sample_id": "semantic:1406010299_5755339f08#3",
+              "reported": 2,
+              "actual": 1
+            },
+            {
+              "sample_id": "semantic:3424927725_c4d1fcfac3#2",
+              "reported": 2,
+              "actual": 3
+            },
+            {
+              "sample_id": "semantic:3649387275_75295baa28#0",
+              "reported": 2,
+              "actual": 1
+            },
+            {
+              "sample_id": "semantic:2858903676_6278f07ee3#4",
+              "reported": 2,
+              "actual": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A-addition-control-coverage",
+      "priority": "P2",
+      "file": "src/fgir/semantic_review_intake.py",
+      "line": 102,
+      "status": "open",
+      "evidence": {
+        "data_kind": "synthetic",
+        "actual_status": "READY_FOR_HUMAN_COVERAGE_SIGNOFF",
+        "actual_gaps": [],
+        "true_count": 1,
+        "false_count": 1,
+        "complete_within_source_pairs": 0,
+        "expected": "must report missing paired controls instead of empty gaps",
+        "observed_report": {
+          "output": "C:\\Users\\m1307\\Desktop\\fine-grained-image-retrieval\\artifacts\\assistant-reacceptance-20261029-v1\\synthetic-addition-control-probe\\audit",
+          "schema_version": "fgir-semantic-review-coverage-v1",
+          "data_kind": "synthetic",
+          "status": "READY_FOR_HUMAN_COVERAGE_SIGNOFF",
+          "samples_sha256": "6dfc94e15e3e7a00e2b301af4bb9bbc33468de8d904cb687ccaf35375fa7969f",
+          "source_manifest_sha256": "e3e9dcfa430481804f6ef20b2ee66ceddee7cbd706508299f566512d5a4f8c2c",
+          "expected_source_count": 2,
+          "source_image_count": 2,
+          "independently_reviewed_record_count": 2,
+          "pending_record_count": 0,
+          "phenomena": {
+            "attribute_binding": {
+              "variant_count": 2,
+              "source_image_count": 2
+            },
+            "relation_direction": {
+              "variant_count": 2,
+              "source_image_count": 2
+            },
+            "paraphrase": {
+              "variant_count": 2,
+              "source_image_count": 2
+            },
+            "false_addition": {
+              "variant_count": 2,
+              "source_image_count": 2
+            }
+          },
+          "variant_types": {
+            "minimal_edit": 4,
+            "paraphrase": 2,
+            "true_addition": 1,
+            "false_addition": 1
+          },
+          "gaps": [],
+          "assignments": {
+            "unassigned": 2
+          },
+          "source_review_status": {
+            "reviewed": 2
+          },
+          "source_annotator_kind": {
+            "human": 2
+          },
+          "variant_visual_labels": {
+            "contradicted": 5,
+            "supported": 3
+          },
+          "not_applicable_count": 0,
+          "human_coverage_signoff_required": true,
+          "notice": "Counts and review attestations are structural evidence only; humans must assess adequacy, exclusions and semantics."
+        }
+      }
+    },
+    {
+      "id": "S-T085-role-binding",
+      "priority": "P2",
+      "file": "docs/reports/assistant-review-20261029/decisions-v2.jsonl",
+      "line": 116,
+      "status": "needs_new_version",
+      "evidence": {
+        "key": "T085",
+        "sample_id": "semantic:3569284680_44fef444ef#0",
+        "decision_file": "docs/reports/assistant-review-20261029/decisions-v2.jsonl",
+        "line": 116,
+        "current_variant_verdict": {
+          "code": "C",
+          "visual_label": "contradicted",
+          "naturalness": "acceptable",
+          "actual_semantic_relation": "changed",
+          "decision": "accept",
+          "reason": "Swapping boy's red and girl's pink clothing is contradicted by the visible assignments; usable binding contrast."
+        },
+        "visual_observation": "Two children are shown from behind wearing red and pale pink. The image does not independently establish which child is a boy or girl.",
+        "problem": "The negative color assignment is certified by importing the boy/girl-to-color correspondence from the original caption, rather than independently visible role identity.",
+        "required_action": "Keep the role-binding truth uncertain/exclude this contrast in a new version unless independent source evidence establishes the identity mapping.",
+        "current_file_binding_counts": {
+          "val": 1,
+          "train": 3
+        },
+        "after_withholding_this_case": {
+          "val": 1,
+          "train": 2
+        },
+        "data_modified": false,
+        "reviewer_kind": "assistant",
+        "independent_human_review": false
+      }
+    }
+  ],
+  "visual_spotcheck_keys": [
+    "V13",
+    "V23",
+    "V29",
+    "T000",
+    "T064",
+    "T073",
+    "T085",
+    "T096"
+  ],
+  "source_sha256": {
+    "src/fgir/adaptation.py": "067a2b1deb9c00e8c1bd12b5dab5fa8410a6d589bc45883b7fd5d9cd3ffd33ec",
+    "src/fgir/adapters.py": "48dbfff333885eeaac50e32fe20808f0cb5fcef94d9e17c190aa0a7d768eaf3e",
+    "src/fgir/analysis.py": "1858769e6e1846a7f2c9e9f38763b4b3cea3d4c2f9acfca436d9ec88eefec733",
+    "src/fgir/annotations.py": "e0d1dc33e74e1143cd943e667c0bb0cc81e6d57340375926413bb0e55a2cdfca",
+    "src/fgir/benchmark.py": "c1342994e6406f3240f67549ea6f45aeecf0cde0aa23a8c2e961e5d0071004bc",
+    "src/fgir/commands.py": "6638c427d2b14f1e1c31c384b49cb9c4596aa24fb1663d4c6a0e8622f082e9e8",
+    "src/fgir/contracts.py": "9c037ee68d29b097bce1fc9dbc5dd777d6328c1aa20c3e06114d2317ebdbb8f8",
+    "src/fgir/data.py": "6a6ade5f6ba86145a094ca2cdf1edf10804d881e3a557c8a8ecce93623e0887f",
+    "src/fgir/dataset.py": "b7ae6b40b177c62dbafe234ee17be8ddab1ad1d9635414234d97ef63b8198edb",
+    "src/fgir/download.py": "95951cecd1f51a9b9f3006e4dee6ad1e0b306558beb93397f306c010d7955b47",
+    "src/fgir/encoding.py": "6cc8fbbd6879a9622f5ba87813e5f0ebbe199d782c49ee744eb7c7552a3c60d7",
+    "src/fgir/evaluation.py": "813d8868f5c9d3229b69e1fc837e00ce2b41179ef89ebfcc386acd26124a0db9",
+    "src/fgir/experiments_c.py": "4d14afc103411da0d5db886d80d15ffccdb3d803cb5a7acb5821a9b6be1d8c3b",
+    "src/fgir/features.py": "3e57e119949e32d4bac17233ee8e30d016f2e0ff882da00b4197f3f14571762a",
+    "src/fgir/files.py": "13c226e36c9cc72c1c3fed4cb0540ce7b361f7ee24a44f1f66b4c7bfdd67b481",
+    "src/fgir/handoff.py": "f494288083e8a6167acab3138ba9b61ec1e32a338320d44e6e4d6b8ce82df2dc",
+    "src/fgir/losses.py": "ed22639a12e1f9118402aa58604f74f7adc6815947eef3eeb0698900a9ef4be5",
+    "src/fgir/metrics.py": "e1ebaa7ff29d45fa2170e99ad6eda9b582e55e5fd7d8cb30cfa500f276a3febe",
+    "src/fgir/negatives.py": "3e761f54d3823ebb092e4e85ed94a6ee93233d91a1715a67556a33a6aa5595f7",
+    "src/fgir/pipeline.py": "66449daf3dabd2582acf579eaf8a42d5a9fd9b6ba306edce53ce9a5975d544df",
+    "src/fgir/retrieval.py": "5471f9f471653abf1f4fbcc7deab1b84101cca7ce71d051d511369904fc5bc95",
+    "src/fgir/runs.py": "b7a42e719983e70f534094432791467b0811e17bd68353995e53df6118ea4249",
+    "src/fgir/run_semantic_experiments.py": "368788af3a6f8ee26bbd18c17730abc553cead539f0c1f1c760ff03a29b9938f",
+    "src/fgir/semantic_commands.py": "e8f564061757d81e612459a1de9c2ae6b4c61535b36572b01c0c12ad185b98f1",
+    "src/fgir/semantic_data.py": "6a243b924ec6ec166e7be42836eb9c350ec33322b146663cee573d281d228b03",
+    "src/fgir/semantic_evaluation.py": "d063986f50cc79d5544c409797dcb181df17832a79ea3ab236ffd66a98a0d0c6",
+    "src/fgir/semantic_generation.py": "61f844c3418cddc29f59a1d62655cd4c3dad2bee7c3a5ae9f71eca9cf947ff6e",
+    "src/fgir/semantic_losses.py": "252e72398281b81e1293b059ecccc54252ed7b7ad46e6e5eb77596788e457b16",
+    "src/fgir/semantic_parsing.py": "ea538fcd7f4dc90f9a03380bd835c98d20731c8d9c2cb5f69d57c97e4e692a7e",
+    "src/fgir/semantic_review.py": "6df97d7f3001a75edc6efc0829474d87f001d976585b5eb2e1e8735c3f4a23b5",
+    "src/fgir/semantic_review_intake.py": "44a874c2a625c08a402d9fd22035ca763ce2bed002ea881254924d14e0d31278",
+    "src/fgir/semantic_train.py": "6c61a53ff825f6ba4986ed17847cacff9d35f9c52648a3cde5d172805cb415fe",
+    "src/fgir/service.py": "de446a53846c9c13e2990a7e124f1d547ff07e614012d2b0b97474450033b7d5",
+    "src/fgir/statistics.py": "35c7af1af37f76e37cdfeaa808022d6ddbc13c534dbb6df2254b684fe674ac7b",
+    "src/fgir/text_artifacts.py": "fb2c16945e89d5e9065cd617f025914f10a64a4f567f25ca554197825c149610",
+    "src/fgir/text_commands.py": "30252a8afcb7298b3a80e5549bfa481edb1c5e44d48c21be4a0247e32774af29",
+    "src/fgir/text_export.py": "95b6d821d048477d8932d4d6b9a20ddc635d6573d311e39e472f0f5caf8d56c4",
+    "src/fgir/text_lora.py": "35a4ff79f402091ba9a9fc75d12b8e3d9aff587291a0966db8b074f7d1c75499",
+    "src/fgir/text_training.py": "452df8799881347226c662b9cc13ec1f1c1ab7f7f2dd0ab1820960b0056236ac",
+    "src/fgir/text_training_data.py": "98bb597d2f7950208ebc8f2a4dba8ea93382d599cd9024f68d7fa623650622d5",
+    "src/fgir/training.py": "4b6ca0f719015b84a757091db667a37e101f611d41b1c8239e3ce5463d353a6b",
+    "src/fgir/training_data.py": "a7d89ae754c988bbaf0eb5d7f283c294c0d2d1c78d9869c2cc9030b6db90d616",
+    "src/fgir/__init__.py": "cd13401f4bb45a56de235200ac59eeeb319e46ae81d1c34547c6afde1263cebe",
+    "src/fgir/__main__.py": "89c1d2a22b8d462e5036ef52bf8e17d67822ad4eada436ed6961ba378048d97d"
+  },
+  "evidence_root": "artifacts/assistant-reacceptance-20261029-v1",
+  "evidence_files": {
+    "addition-control-finding.json": "3603a831d19968f6e004ecf65d84d4dccfee2812e1f7cd1195869fb3498230cd",
+    "all-tests.log": "349fa5d71da6b7c154070b30d9847ab967ad2d6c2e622e5c5f2b1814f773c8d7",
+    "audit.py": "3c657fe0662c3fef8d95603bdd6820fc9d8d03467393564bcd704eff58cf82c3",
+    "board-and-parser-audit.json": "a21c8a7c1ab1eaef5049ce564a6949224bced5b58b62411e7132ed4bec4deadb",
+    "formal-gates.json": "8bee3948ecf2fe3441ad70642c55034e3fd72265ccda348a54e1aec523f76ab4",
+    "package-audit.json": "126ab16670030ac541ee5983a86e17f36554c081b43952b22927744bd26a5dbf",
+    "real-data-audit.json": "938b65ca6fcb42ccba2c5e4a93122128f7d038596565239226df2fc97fcb3497",
+    "rejection-statistics-finding.json": "952b97651ffdaf2f011aad78cfb290ba20a4f67de16c7adc5e41df40ff46f73e",
+    "t085-binding-finding.json": "be33b0a12d9aa6284963ee1d2d284fc07b8b84288433f027a397ca8cb1cca015",
+    "visual-spotcheck.jpg": "849fe208fa358745781ead9ba1056b629e14bc3987f971f13ae6f194f1a6d471",
+    "synthetic-addition-control-probe/gold.jsonl": "1ed7cb3837e31cf66333f6e560b42b3d40fe0426e3e622624332dd4b13d76fa1",
+    "synthetic-addition-control-probe/run.json": "83188f83d1378b5b79682158ed6e9cb01f0430a96aa2026f14c26d022699ae31",
+    "synthetic-addition-control-probe/unpaired.jsonl": "6dfc94e15e3e7a00e2b301af4bb9bbc33468de8d904cb687ccaf35375fa7969f",
+    "synthetic-addition-control-probe/audit/coverage.json": "f93d0287cc3caaef77aa912fe9a9322ae4cb49728cb731320eec86163bc3237c",
+    "synthetic-addition-control-probe/audit/pending.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "synthetic-addition-control-probe/frozen/audit.json": "2bf37f56b477758e1d1a7cd5bf0a9b05505deb2cf8cfab1cdbf52cf6345c2137",
+    "synthetic-addition-control-probe/frozen/candidates.json": "ebd895a49c23f9f66acf466744bdd1fccfe36e4beb91fe09257153c748796f62",
+    "synthetic-addition-control-probe/frozen/protocol.json": "7ff06dc8ad48e83d5922dfdb64e93095dcd229bd775e5e207429f548b078981d",
+    "synthetic-addition-control-probe/frozen/samples.jsonl": "1ed7cb3837e31cf66333f6e560b42b3d40fe0426e3e622624332dd4b13d76fa1",
+    "synthetic-addition-control-probe/frozen/source-context.json": "a17e028384256672de2483105a24e2b4f67929d034ffed46ce0afe6695a4f13f",
+    "synthetic-addition-control-probe/source/dataset.json": "2da2a9228243f96c776fcf6dd8216d0520ab7b08f2c2fb1aefa21d592f715691",
+    "synthetic-addition-control-probe/source/duplicate-review.json": "b454b84e1bb0baa6beab3b020e4cfa218014024afd8694d3a2809ab3ca6cfafc",
+    "synthetic-addition-control-probe/source/inventory.jsonl": "d3c5c521101ca59b600e11aacbf3f8ff13183de003509a1c3ceee3cf93cf24e2",
+    "synthetic-addition-control-probe/source/manifest.jsonl": "e3e9dcfa430481804f6ef20b2ee66ceddee7cbd706508299f566512d5a4f8c2c",
+    "synthetic-addition-control-probe/source/test/pairs.jsonl": "e8264e362b6fadb1b1dcb8a0673311a77bbd672ebb665424f25d0e7c18b7eba7",
+    "synthetic-addition-control-probe/source/train/pairs.jsonl": "b8b24566dba515be829382d4906a59894a84ccd17e5c38c44687fad0052dd4e9",
+    "synthetic-addition-control-probe/source/val/pairs.jsonl": "5002b6abe5c31e8c1922ee1026dba084804bd1e74d6833408ec6e0d755a4e6b9",
+    "synthetic-addition-control-probe/data/images/test-a.ppm": "b7a464a9032f045c93a1761df45bf2bf74461d7818fd9d44ccf8e0505011d9e8",
+    "synthetic-addition-control-probe/data/images/train-a.ppm": "b7a464a9032f045c93a1761df45bf2bf74461d7818fd9d44ccf8e0505011d9e8",
+    "synthetic-addition-control-probe/data/images/val-a.ppm": "b7a464a9032f045c93a1761df45bf2bf74461d7818fd9d44ccf8e0505011d9e8",
+    "synthetic-addition-control-probe/data/images/val-b.ppm": "b7a464a9032f045c93a1761df45bf2bf74461d7818fd9d44ccf8e0505011d9e8",
+    "synthetic-addition-control-probe/data/images/val-c.ppm": "b7a464a9032f045c93a1761df45bf2bf74461d7818fd9d44ccf8e0505011d9e8"
+  },
+  "verdict": "artifact structure and provenance pass; dataset semantic adequacy and research stage not accepted; three new findings"
+}

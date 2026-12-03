@@ -1,0 +1,102 @@
+{
+  "date": "2026-10-29",
+  "reviewer_kind": "assistant",
+  "human_gold_count": 0,
+  "tests": {
+    "total": 200,
+    "passed": 199,
+    "skipped": 1,
+    "seconds": 51.736,
+    "log_sha256": "3fab2e4d50bb1db4523c0adc2e1ee712c5d77c5093a2c9c4404951c0be255b13"
+  },
+  "reviewed": {
+    "pilot-val-assistant-reviewed-v3": {
+      "work_count": 30,
+      "screened_count": 23,
+      "screened_variants": 44,
+      "screened_phenomena": {
+        "paraphrase": 15,
+        "false_addition": 28,
+        "attribute_binding": 1
+      },
+      "screened_units": 1,
+      "samples_sha256": "db062a7b71c809941945dd27daffa54507e686786dea6030407fc4a1992c4a4a"
+    },
+    "train-assistant-reviewed-v3": {
+      "work_count": 100,
+      "screened_count": 85,
+      "screened_variants": 137,
+      "screened_phenomena": {
+        "paraphrase": 45,
+        "false_addition": 90,
+        "attribute_binding": 2
+      },
+      "screened_units": 2,
+      "samples_sha256": "e1c0299fa7a272bfc7827951e2bbccc08b1de29d46fa76799fbe9d3d33accd83"
+    },
+    "val-direction-assistant-reviewed-v1": {
+      "work_count": 3,
+      "screened_count": 2,
+      "screened_variants": 2,
+      "screened_phenomena": {
+        "relation_direction": 2
+      },
+      "screened_units": 2,
+      "samples_sha256": "3151f7b86ac398bfbf49d3de0d234cb66335b06f9a419f27b3d6898138ea9926"
+    },
+    "train-direction-assistant-reviewed-v1": {
+      "work_count": 6,
+      "screened_count": 3,
+      "screened_variants": 3,
+      "screened_phenomena": {
+        "relation_direction": 3
+      },
+      "screened_units": 3,
+      "samples_sha256": "145301187376ad40ef636132b2461dd5d8b648b945eacf1aa01445be6c9b7962"
+    }
+  },
+  "replay": {
+    "pilot-val-candidates-v5": {
+      "sample_count": 30,
+      "variant_count": 92,
+      "rejected_items": 89,
+      "samples_sha256": "3dcdec2db4b8a745af0258adb7b463ee4a5373e85d7e56e68699b6cf82b234ea",
+      "raw_preserved": true,
+      "current_generation_source_snapshot_matches": true
+    },
+    "train-candidates-v4": {
+      "sample_count": 100,
+      "variant_count": 299,
+      "rejected_items": 348,
+      "samples_sha256": "4732c5509ab72a23ffbc59ac7dc17e9a45018e4e38764caa3ca0127752aef472",
+      "raw_preserved": true,
+      "current_generation_source_snapshot_matches": true
+    }
+  },
+  "original_files_unchanged": true,
+  "train_val_disjoint": true,
+  "train_gate": {
+    "accepted": 0,
+    "excluded": 85
+  },
+  "freeze_gate": {
+    "status": "BLOCKED",
+    "reason": "not independently reviewed: semantic:2891162278_fbf96be4f4#0"
+  },
+  "addition_controls": {
+    "structurally_complete_pair_count": 14,
+    "complete_pair_count": 0,
+    "incomplete_pair_count": 14
+  },
+  "verification_path": "artifacts/assistant-repair-verification-20261029-v1/verification.json",
+  "verification_sha256": "2fa2004a096b5d80e6165da9e350819c1cd29b0b3fef51e8ef5a225faa399a54",
+  "package": "dist/fgir-assistant-reviewed-20261029-v3.zip",
+  "package_digest_sidecar": "dist/fgir-assistant-reviewed-20261029-v3.zip.sha256",
+  "remaining": [
+    "original 130 complete parses",
+    "sufficient validated phenomenon coverage",
+    "independent human gold/spotcheck",
+    "15 formal training runs",
+    "formal scores/switching/test/error analysis"
+  ]
+}

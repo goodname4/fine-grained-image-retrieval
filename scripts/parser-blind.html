@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>语义解析盲标</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;background:#f3f6f4;color:#162c31;font:16px/1.55 system-ui,sans-serif}
+  main{max-width:930px;margin:auto;padding:28px 18px} h1,h2,p{margin:0 0 12px}
+  section{padding:20px;background:white;border:1px solid #ccd9d3;border-radius:14px;margin-bottom:14px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:10px 0} label{display:grid;gap:4px}
+  button,select,input,textarea{font:inherit;color:inherit;border:1px solid #8ca8a1;border-radius:8px;padding:7px 10px;background:white}
+  button{cursor:pointer} button:hover{background:#edf6f2} button.primary{background:#146655;color:white}
+  textarea{width:100%;resize:vertical} #caption{background:#edf4ef;font-size:1.15rem;min-height:76px}
+  #list>li{margin:6px 0} #status{min-height:24px;color:#245749} .error{color:#a12232!important}
+</style>
+<main>
+  <section>
+    <h1>语义解析盲标</h1>
+    <p>只读原句，独立标出实体、属性归属和关系方向。初标与复核分别导出，双方完成前请各自保存答案。</p>
+    <div class="row">
+      <label>组内角色<select id="role"><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+      <label>工作阶段<select id="phase"><option value="initial">初标</option><option value="review">独立复核</option></select></label>
+      <label>本人姓名<input id="name" autocomplete="off"></label>
+      <button id="export" class="primary">导出本阶段 JSON</button>
+      <label>恢复已导出的进度<input id="import" type="file" accept="application/json,.json"></label>
+    </div>
+    <p id="progress"></p>
+  </section>
+  <section>
+    <div class="row"><label>题目<select id="task"></select></label></div>
+    <p>在原句框内拖选英文原文后，使用下方按钮录入。先标实体，再录入属性或关系。</p>
+    <textarea id="caption" aria-label="原句" readonly></textarea>
+    <div class="row">
+      <button id="entity">添加所选实体</button>
+      <label>属性所属实体<select id="owner"></select></label>
+      <label>属性类别<input id="attribute" placeholder="color、size、count"></label>
+      <button id="attr">添加所选属性值</button>
+    </div>
+    <div class="row">
+      <label>关系主语<select id="subject"></select></label>
+      <label>关系宾语<select id="object"></select></label>
+      <button id="relation">添加所选关系词</button>
+    </div>
+    <ul id="list" aria-label="当前标注"></ul>
+    <label>歧义或取舍备注<textarea id="notes" rows="2"></textarea></label>
+    <div class="row"><button id="save" class="primary">确认本题</button></div>
+    <p id="status" role="status"></p>
+  </section>
+</main>
+<script type="application/json" id="tasks">__BLIND_TASKS__</script>
+<script>
+  'use strict';
+  const {tasks, task_sha256} = JSON.parse(document.getElementById('tasks').textContent);
+  const ui = Object.fromEntries([...document.querySelectorAll('[id]')].map(element => [element.id, element]));
+  const work = new Map();
+  const scope = () => `${ui.role.value}/${ui.phase.value}`;
+  const assigned = () => tasks.filter(task => task[ui.phase.value] === ui.role.value);
+  const drafts = () => {
+    if (!work.has(scope())) work.set(scope(), new Map());
+    return work.get(scope());
+  };
+  const option = (value, text) => new Option(text, value);
+  function current() {
+    const id = ui.task.value;
+    if (!drafts().has(id)) drafts().set(id, {task_id:id, entities:[], relations:[], notes:'', confirmed:false});
+    return drafts().get(id);
+  }
+  function status(text, error=false) { ui.status.textContent = text; ui.status.classList.toggle('error', error); }
+  function action(fn) {
+    return async () => { try { await fn(); } catch (error) { status(error.message, true); } };
+  }
+  function updateProgress() {
+    const complete = [...drafts().values()].filter(row => row.confirmed).length;
+    ui.progress.textContent = `已确认 ${complete} / ${assigned().length} 题`;
+    for (const item of ui.task.options) {
+      item.textContent = drafts().get(item.value)?.confirmed ? `${item.value} ✓` : item.value;
+    }
+  }
+  function choices(select, entities) {
+    const old = select.value;
+    select.replaceChildren(option('', '请选择'), ...entities.map(entity => option(entity.id, `${entity.id} · ${entity.head}`)));
+    if (entities.some(entity => entity.id === old)) select.value = old;
+  }
+  function listItem(text, remove) {
+    const item = document.createElement('li');
+    item.textContent = `${text} `;
+    const button = document.createElement('button');
+    button.type = 'button'; button.textContent = '移除';
+    button.addEventListener('click', () => { remove(); changed(); });
+    item.append(button);
+    return item;
+  }
+  function showAnnotations() {
+    const row = current();
+    for (const select of [ui.owner, ui.subject, ui.object]) choices(select, row.entities);
+    ui.list.replaceChildren();
+    for (const entity of row.entities) {
+      ui.list.append(listItem(`${entity.id} 实体 ${entity.head} [${entity.span}]`, () => {
+        row.entities = row.entities.filter(item => item !== entity);
+        row.relations = row.relations.filter(item => item.subject !== entity.id && item.object !== entity.id);
+      }));
+      for (const attr of entity.attributes) {
+        ui.list.append(listItem(`${entity.id} 属性 ${attr.name} = ${attr.value} [${attr.span}]`, () => {
+          entity.attributes = entity.attributes.filter(item => item !== attr);
+        }));
+      }
+    }
+    for (const relation of row.relations) {
+      ui.list.append(listItem(`${relation.subject} → ${relation.predicate} → ${relation.object} [${relation.span}]`, () => {
+        row.relations = row.relations.filter(item => item !== relation);
+      }));
+    }
+  }
+  function changed() { current().confirmed = false; showAnnotations(); updateProgress(); status('本题有修改，完成后请确认。'); }
+  function showTask() {
+    ui.caption.value = tasks.find(task => task.task_id === ui.task.value).caption;
+    ui.notes.value = current().notes;
+    showAnnotations(); updateProgress(); status('');
+  }
+  function showAssigned() {
+    const group = assigned();
+    ui.task.replaceChildren(...group.map(task => option(task.task_id, task.task_id)));
+    showTask();
+  }
+  function selection() {
+    const text = ui.caption.value;
+    let start = ui.caption.selectionStart, end = ui.caption.selectionEnd;
+    while (start < end && /\s/.test(text[start])) start++;
+    while (end > start && /\s/.test(text[end - 1])) end--;
+    if (start === end) throw new Error('请先在原句框里选中英文片段。');
+    return [text.slice(start, end), [Array.from(text.slice(0,start)).length, Array.from(text.slice(0,end)).length]];
+  }
+  function nextId(prefix, items) {
+    let number = 1;
+    while (items.some(item => item.id === `${prefix}${number}`)) number++;
+    return `${prefix}${number}`;
+  }
+  for (const field of [ui.role, ui.phase]) field.addEventListener('change', showAssigned);
+  ui.task.addEventListener('change', showTask);
+  ui.notes.addEventListener('input', () => { current().notes = ui.notes.value; current().confirmed = false; updateProgress(); });
+  ui.entity.addEventListener('click', action(() => {
+    const [head, span] = selection(), items = current().entities;
+    if (items.some(item => String(item.span) === String(span))) throw new Error('这个实体片段已添加。');
+    items.push({id:nextId('e', items), head, span, attributes:[]}); changed();
+  }));
+  ui.attr.addEventListener('click', action(() => {
+    const [value, span] = selection(), name = ui.attribute.value.trim().toLowerCase();
+    const entity = current().entities.find(item => item.id === ui.owner.value);
+    if (!entity || !name) throw new Error('请选择所属实体并填写属性类别。');
+    if (entity.attributes.some(item => item.name === name && item.value.toLowerCase() === value.toLowerCase())) {
+      throw new Error('这个属性已添加。');
+    }
+    entity.attributes.push({entity_id:entity.id, name, value, span}); changed();
+  }));
+  ui.relation.addEventListener('click', action(() => {
+    const [predicate, span] = selection(), subject = ui.subject.value, object = ui.object.value;
+    const items = current().relations;
+    if (!subject || !object || subject === object) throw new Error('请选择两个不同的关系实体。');
+    if (items.some(item => item.subject === subject && item.object === object && item.predicate.toLowerCase() === predicate.toLowerCase())) {
+      throw new Error('这个关系已添加。');
+    }
+    items.push({id:nextId('r', items), subject, object, predicate, span}); changed();
+  }));
+  ui.save.addEventListener('click', action(() => {
+    const row = current();
+    if (!row.entities.length && !row.notes.trim()) throw new Error('若无适用实体，请记录原因。');
+    row.confirmed = true; updateProgress(); status('本题已确认。关闭页面前请导出 JSON。');
+  }));
+  ui.export.addEventListener('click', action(() => {
+    const name = ui.name.value.trim(), rows = [...drafts().values()].filter(row => row.confirmed);
+    if (!name || !rows.length) throw new Error('请填写本人姓名并确认至少一题。');
+    const payload = {schema_version:'fgir-parser-blind-review-v1', task_sha256, role:ui.role.value, phase:ui.phase.value,
+      author:name, rows};
+    const url = URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)], {type:'application/json'}));
+    const link = document.createElement('a');
+    link.href = url; link.download = `parser-${payload.role}-${payload.phase}.json`; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }));
+  ui.import.addEventListener('change', action(async () => {
+    if (!ui.import.files.length) return;
+    try {
+      const payload = JSON.parse(await ui.import.files[0].text()), valid = new Set(assigned().map(task => task.task_id));
+      if (payload.schema_version !== 'fgir-parser-blind-review-v1' || payload.task_sha256 !== task_sha256 ||
+          payload.role !== ui.role.value || payload.phase !== ui.phase.value || !ui.name.value.trim() ||
+          payload.author !== ui.name.value.trim() || !Array.isArray(payload.rows) ||
+          payload.rows.some(row => !valid.has(row.task_id) || row.confirmed !== true ||
+             !Array.isArray(row.entities) || !Array.isArray(row.relations) || typeof row.notes !== 'string')) {
+        throw new Error('该文件与当前姓名、阶段或题包不匹配。');
+      }
+      for (const row of payload.rows) if (!drafts().has(row.task_id)) drafts().set(row.task_id, row);
+      showTask(); status('已恢复，当前页面已有的编辑优先保留。');
+    } finally { ui.import.value = ''; }
+  }));
+  showAssigned();
+</script>
+</html>

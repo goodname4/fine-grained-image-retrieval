@@ -1,5 +1,7 @@
 # 新版 D 交接与缺失输入
 
+2026-10-29后续本机补全：基础CLIP、1000张val索引、5998张train缓存及真实两步开发LoRA已在新版本目录恢复；5000×1000开发排名、真实离线/页面验收和新资源ZIP通过。可运行`start-local-v2.cmd`，配置为`configs/demo-local-v2.json`；正式N2/N3仍缺。历史原ZIP没有被新包冒充，最新路径/摘要见[补全报告](reports/research-v2-completion-20261029.md)。以下保留历史交接记录。
+
 原交接：2026-10-29，D / Codex。代码分支为 `feat/d-retrieval-app`，实现提交为 `ddc0faa`、`2f9e483`。2026-11-04 C接续已确认C/D均合入 `main`（`ffbc9b0`），本机C原始开发包摘要及全部成员逐字节核对通过，并用原始checkpoint完成D接口真实5000×1000开发排名导出；见[C接续报告](reports/c-v2-followup-20261104.md)。此证据不表示D机器已收到另传资源，也不解除正式train/val及N2/N3门槛。本页为接收方入口，详细实现和验收见 [D 报告](reports/d-v2-integration.md)及[任务板](research-v2-tasks.md)。
 
 ## 已交付
@@ -13,6 +15,8 @@
 历史全套173项测试中172通过、1项Windows符号链接环境跳过；D专项9项在CUDA环境再次通过。[真实开发验证](reports/d-v2/real-development-verification.json)与[重建摘要](reports/d-v2/local-rebuild-summary.json)已入Git；不需要为本次文档补交重复运行全部模型测试。
 
 ## 缺少的输入及接收条件
+
+2026-11-05核对 `main@35757bf`：代码无需重新合并；C端原始包与D接口开发导出已通过，不再列作项目级待验收。下面原包一项仅表示本机另传文件待接收。最新操作包为106组train、33组val的assistant工作稿，不能代替正式输入。
 
 | 提供方 | 缺少内容 | 接收条件及影响 |
 | --- | --- | --- |
@@ -47,3 +51,12 @@ git pull --ff-only origin main
 解压资源包后先运行 `install.cmd`（Python 3.11+，首次联网安装依赖），再运行 `start-v2.cmd`。本机已有环境可直接运行 `start-v2.cmd`。页面配置为 `configs/demo-v2.json`，可展示E0和N0-development；开发权重不能作为正式N0成绩。
 
 收到正式输入后先核对版本与摘要，再调用已有验证/导出接口，保存到新版本目录，更新D-V2-02/03及任务板。正式test仍需独立冻结与选模门槛解除。
+
+## 本轮接续顺序
+
+1. A组织真实人员按[人工操作手册](human-operation-manual-v2.md)审核。D真人初标val7＋train26＝33组，复核C的val8＋train26＝34组；复核须等待统一初标基线，在页面选择成员C。此项不能由编码助手代签。
+2. B发布核验train及审核/排除/摘要；A发布冻结val及全部绑定成员。以实际交付和校验为准，不将路径存在当作审核完成。
+3. C按42/43/44执行N0、N1、N2、N3、N2-no-relation共15次正式实验。D现有回调在每个候选保存后即可导出标准val排名、语义分数及选模指标，无需等15次全部结束。
+4. D逐方法/种子交付receipt、run、semantic-scores及标准/语义评测记录；收到正式N2/N3后再验收切换恢复、Top-K及预热性能。B未交解析预测时保持解析指标缺测。
+
+现有资源安装包是10月29日开发展示快照，包含D重建权重，不包含11月4日原C导出、人工操作包或正式模型；不能仅改包名、配置或说明就声称正式版本已打包。

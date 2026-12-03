@@ -16,6 +16,9 @@ def main():
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--device", default="auto", choices=("auto", "cpu", "cuda"))
+    parser.add_argument("--output-root", default="artifacts/d-v2")
+    parser.add_argument("--features-root", default="data/features/clip-vit-base-patch32")
+    parser.add_argument("--development-output", default="artifacts/c-v2/n0-smoke-seed42-d-rebuild-v1")
     args = parser.parse_args()
     if args.threads < 1 or args.batch_size < 1:
         parser.error("threads and batch-size must be positive")
@@ -38,7 +41,9 @@ def main():
     torch.use_deterministic_algorithms(True)
     model_dir, bundle = Path("models/clip-vit-base-patch32"), Path("data/prepared/flickr8k-v1")
     encoder = load_encoder(model_dir, args.device)
-    features = Path("data/features/clip-vit-base-patch32")
+    output_root = Path(args.output_root)
+    output_root.mkdir(parents=True, exist_ok=True)
+    features = Path(args.features_root)
     features.mkdir(parents=True, exist_ok=True)
     train_features = features / "train.d-v2-deterministic-v1.images.npz"
     splits = ("val", "train") if args.rebuild_development else ("val",)
@@ -58,7 +63,7 @@ def main():
         save_features(path, ids, matrix, encoder.metadata() | {"kind": "image", "split": split,
                       "source_manifest_sha256": file_digest(bundle / "manifest.jsonl"),
                       "precision_policy": "float32; TF32 disabled; deterministic algorithms"})
-    index = Path("artifacts/d-v2/e0-val/index.npz")
+    index = output_root / "e0-val/index.npz"
     if not index.exists():
         build_index(features / "val.images.npz", index)
     del encoder
@@ -66,11 +71,11 @@ def main():
     result = {"data_kind": "real", "base_model": str(model_dir), "image_index": str(index),
               "image_index_sha256": file_digest(index), "formal_result": False}
     if args.rebuild_development:
-        development = Path("artifacts/c-v2/n0-smoke-seed42-d-rebuild-v1")
+        development = Path(args.development_output)
         if not (development / "summary.json").exists():
             from fgir.text_training import train_text_lora
             print("Rebuilding two-step development smoke; not C's original checkpoint", flush=True)
-            config_path = Path("artifacts/d-v2/local-smoke-config.json")
+            config_path = output_root / "local-smoke-config.json"
             config = read_json("configs/training/n0-smoke.json") | {"device": args.device}
             write_json(config_path, config)
             train_text_lora(bundle, model_dir, train_features, config_path,
@@ -78,7 +83,7 @@ def main():
         summary = read_json(development / "summary.json")
         if summary["mode"] != "development_smoke" or summary["optimizer_steps"] != 2:
             raise ValueError("expected a two-step development checkpoint")
-        export = Path("artifacts/d-v2/n0-development")
+        export = output_root / "n0-development"
         if not export.exists():
             export_text_lora(development / "best.pt", model_dir, index, bundle / "val/protocol.json", export,
                              experiment_id="N0-development", device=args.device, batch_size=args.batch_size)
@@ -87,7 +92,7 @@ def main():
                        "checkpoint_origin": "D local reconstruction using C's published two-step config; not C's original artifact",
                        "optimizer_steps": summary["optimizer_steps"], "export": str(export),
                        "freeze_audit": summary["freeze_audit"], "reload_audit": summary["reload_audit"]})
-    write_json(Path("artifacts/d-v2/local-assets.json"), result)
+    write_json(output_root / "local-assets.json", result)
     print("Project-local assets prepared; formal N0-N3 remains gated by reviewed data.", flush=True)
 
 

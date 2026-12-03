@@ -1,6 +1,10 @@
 # 新版实验设计与结果记录
 
+2026-12-01，缩减范围的 N0–N3 × 42/43/44 全部训练和导出。四法标准 val 平均 R@1 为 54.99%–55.00%，冻结语义 val 的绑定、方向、追加和同义共同 Top-5 指标持平。 [本轮实验与结果](reports/research-v2-released-pilot.md)
+
 版本research-v2，2026-10-28。E0/E1/E2为历史实验。N0已完成真实train原句开发小batch，N0—N3损失代码/配置可用，但正式受控实验尚未运行，无新路线效果成绩。见[C新版记录](reports/c-v2-training.md)、[前期报告](reports/c-training-and-ablation.md)及[迁移计划](implementation-plan.md)。
+
+2026-11-30 项目按获准的缩减数据执行 N0—N3 配对 val 试点；标准 val、冻结语义 val、当前结果和正式 test 进度已另行记录。以下设计保留原实验目标。 [本轮实验与结果](reports/research-v2-released-pilot.md)
 
 ## 1. 冻结协议与控制变量
 

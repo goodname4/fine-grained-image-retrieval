@@ -1,0 +1,217 @@
+{
+  "date": "2026-10-30",
+  "executor_kind": "assistant",
+  "human_gold_count": 0,
+  "status": "READY_FOR_ACTUAL_HUMAN_REVIEW",
+  "entrypoint": "artifacts/human-review-ready-20261030-v2/index.html",
+  "launcher": "start-human-review.cmd",
+  "tests": {
+    "total": 207,
+    "passed": 206,
+    "skipped": 1,
+    "seconds": 36.69,
+    "log_sha256": "6f8fa9a21bd8cf6de4c74dd19904c68ec53336e3afa6dde96d7f2fbe19a7a041"
+  },
+  "verification": {
+    "splits": {
+      "val": {
+        "sources": 33,
+        "entities": 107,
+        "attributes": 76,
+        "relations": 74,
+        "variants": 102,
+        "units": 13,
+        "recommended_sources": 25,
+        "labels": {
+          "uncertain": 8,
+          "supported": 25
+        },
+        "page_entries_and_images_verified": true
+      },
+      "train": {
+        "sources": 106,
+        "entities": 315,
+        "attributes": 267,
+        "relations": 209,
+        "variants": 334,
+        "units": 39,
+        "recommended_sources": 88,
+        "labels": {
+          "uncertain": 16,
+          "supported": 90
+        },
+        "page_entries_and_images_verified": true
+      }
+    },
+    "plans": 139,
+    "images": 139,
+    "train_val_disjoint": true,
+    "original_files_unchanged": true,
+    "human_gold_count": 0,
+    "all_parses_match_authored_plans": true,
+    "independent_predictions_untouched": true,
+    "complete_independent_predictions": {
+      "val": {
+        "covered_sources": 33,
+        "sha256": "18231533a1d22c139f8291ff55d58d5a2b114dadd8b4a90b4633e2467459bf3b",
+        "components_verified": true
+      },
+      "train": {
+        "covered_sources": 106,
+        "sha256": "db77cd4d24aecf5cfec3688dbaa9e8b98be29afab0d649d28986a4fb1177bd4d",
+        "components_verified": true
+      }
+    },
+    "ui_source_manifest_sha256": "445e431cf99acec3e7f4542751f36bd62a989cc1126e538da2a9e445215f5e83"
+  },
+  "resources": {
+    "model": {
+      "model_id": "openai/clip-vit-base-patch32",
+      "base_weights_sha256": "d5853196afb60ca6373692d9af911aacd8fa821af6d4af54720d4eb9c8f5da0a",
+      "tokenizer_sha256": "1071290e73855e0f1efeaae5b3f8b70847ceeb0289d05f1d9b82c8f1be13c595",
+      "image_encoder_sha256": "225900851fd74e6e3dcc49c314e70974c53cb8c1632292e479d87d6be35e4e20",
+      "projection_dimension": 512,
+      "preprocessing": {
+        "class": "CLIPImageProcessor",
+        "size": {
+          "shortest_edge": 224
+        },
+        "crop_size": {
+          "height": 224,
+          "width": 224
+        },
+        "resample": 3,
+        "image_mean": [
+          0.48145466,
+          0.4578275,
+          0.40821073
+        ],
+        "image_std": [
+          0.26862954,
+          0.26130258,
+          0.27577711
+        ]
+      },
+      "text_processing": {
+        "class": "CLIPTokenizerFast",
+        "model_max_length": 77,
+        "pad_token_id": 49407,
+        "vocab_size": 49408
+      }
+    },
+    "checkpoint_sha256": "2dbed1f7f80c661615c77d4ff3c3a274ec6122716b8e2f2365cdc37f0f019a0c",
+    "checkpoint_purpose": "existing real two-step development checkpoint reload only",
+    "parameter_audit": {
+      "trainable_parameters": 16384,
+      "base_trainable_parameters": 0,
+      "image_trainable_parameters": 0,
+      "trainable_names": [
+        "text_model.encoder.layers.10.self_attn.q_proj.lora_A",
+        "text_model.encoder.layers.10.self_attn.q_proj.lora_B",
+        "text_model.encoder.layers.10.self_attn.v_proj.lora_A",
+        "text_model.encoder.layers.10.self_attn.v_proj.lora_B",
+        "text_model.encoder.layers.11.self_attn.q_proj.lora_A",
+        "text_model.encoder.layers.11.self_attn.q_proj.lora_B",
+        "text_model.encoder.layers.11.self_attn.v_proj.lora_A",
+        "text_model.encoder.layers.11.self_attn.v_proj.lora_B"
+      ]
+    },
+    "raw_train_images": 5998,
+    "raw_train_features_sha256": "06bba2af85817d5218c7b54cd7abfe9b8e6c28f02fa204a14a2795683dd9f911",
+    "raw_val_index_sha256": "7193f6daf8118de6d683a23c681505953a9390717549474403a2920a1d3ea025",
+    "raw_val_images": 1000,
+    "torch_version": "2.11.0+cpu",
+    "cuda_available": false,
+    "device_used": "cpu",
+    "token_audit": {
+      "val": {
+        "source_count": 25,
+        "texts_checked": 77,
+        "token_limit": 77,
+        "maximum_tokens": 28,
+        "over_limit": [],
+        "silent_truncation": false,
+        "minimal_edit_phenomena": {
+          "attribute_binding": 1,
+          "relation_direction": 2
+        },
+        "samples_sha256": "3cb399de5c01559659e42e2133b87e73d32b0a522f49f6cc69b39f540453ea46"
+      },
+      "train": {
+        "source_count": 88,
+        "texts_checked": 238,
+        "token_limit": 77,
+        "maximum_tokens": 26,
+        "over_limit": [],
+        "silent_truncation": false,
+        "minimal_edit_phenomena": {
+          "attribute_binding": 2,
+          "relation_direction": 3
+        },
+        "samples_sha256": "7273b7627abacbda8a09a565888c66e898635580075bae0e9e278a7861769d71"
+      }
+    }
+  },
+  "formal_experiment_preflight": {
+    "status": "BLOCKED",
+    "missing": [
+      {
+        "owner": "B-V2-02",
+        "path": "data\\semantic\\train-verified-v1\\samples.jsonl",
+        "needed_for": "verified train semantic samples"
+      },
+      {
+        "owner": "A-V2-04",
+        "path": "data\\semantic\\frozen-val-v1\\protocol.json",
+        "needed_for": "independently reviewed validation gold"
+      }
+    ],
+    "methods": [
+      "N0",
+      "N1",
+      "N2",
+      "N3",
+      "N2-no-relation"
+    ],
+    "control_policy": "same verified cohort, source/paraphrase pool, edit IDs, token forwards, LoRA structure and fixed update/validation budget; only objective changes"
+  },
+  "proposed_configs_sha256": {
+    "n0.json": "3a16a9c15a708f6511341779753172ac7919aa62e502c0193b6d731a1bd25b5f",
+    "n1.json": "c53321c2837481f4a07dc1b0e44aae67d69362d8d872371ca2ac6c516e8d5ceb",
+    "n2.json": "19817cbb800c61c1ce39d8c69667b009a9194a79ad2879ec6ef411439f9d2019",
+    "n3.json": "9bbdb7c0867ccba39b0e73034e589d414a0a101f63a4c80c69aa69e539139565",
+    "n2-no-relation.json": "320588bcb41274afdc46712a78cc73bbd6dabc647b3b692ecd3fb92cda0f9dc9"
+  },
+  "source_count": 139,
+  "authored_plan_sha256": "8d8af1ace0b7151b1f2856f938b0ee4dc066c1c4d22c033d1c0869ba17651401",
+  "question_record_count": 31,
+  "complete_independent_predictions": {
+    "val": {
+      "covered_sources": 33,
+      "sha256": "18231533a1d22c139f8291ff55d58d5a2b114dadd8b4a90b4633e2467459bf3b",
+      "components_verified": true
+    },
+    "train": {
+      "covered_sources": 106,
+      "sha256": "db77cd4d24aecf5cfec3688dbaa9e8b98be29afab0d649d28986a4fb1177bd4d",
+      "components_verified": true
+    }
+  },
+  "optimizer_steps_run": 0,
+  "formal_test_scored": false,
+  "train_release_accepted": 0,
+  "package": "dist/fgir-human-review-ready-20261030-v1.zip",
+  "package_sha256_sidecar": "dist/fgir-human-review-ready-20261030-v1.zip.sha256",
+  "remaining_human": [
+    "image truth and naturalness",
+    "semantic attachment/coreference and exclusions",
+    "independent human review/adjudication",
+    "coverage and dataset size approval"
+  ],
+  "blocked_after_human": [
+    "train release and val freeze",
+    "15 formal training runs",
+    "formal export/evaluation and N2/N3 switch",
+    "frozen formal test and real outcome cases"
+  ]
+}

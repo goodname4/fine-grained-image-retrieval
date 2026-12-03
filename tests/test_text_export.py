@@ -8,6 +8,7 @@ import tempfile
 import unittest
 import subprocess
 import sys
+import hashlib
 
 HAS_STACK = all(importlib.util.find_spec(m) for m in ("torch", "transformers", "numpy", "PIL"))
 if HAS_STACK:
@@ -107,6 +108,32 @@ class TextExportTests(unittest.TestCase):
             validate_text_lora_checkpoint(checkpoint_path=output / "checkpoint.pt", model_dir=self.model_dir,
                     bundle=self.bundle, val_protocol=self.semantic, output=self.root / "development-callback")
         self.assertFalse((self.root / "development-callback").exists())
+
+    def test_independent_parser_predictions_are_used_and_wrong_caption_is_rejected(self):
+        from fgir.semantic_evaluation import load_semantic_protocol
+        _, gold, _ = load_semantic_protocol(self.semantic)
+        payload = {"schema_version": "fgir-semantic-parsing-predictions-v1", "data_kind": "synthetic",
+            "source_manifest_sha256": file_digest(self.bundle / "manifest.jsonl"),
+            "generator": {"name": "synthetic-empty-parser", "weights_sha256": "1" * 64, "prompt_sha256": "2" * 64},
+            "generation_samples_sha256": "3" * 64, "generation_receipt_sha256": "4" * 64, "raw_outputs_sha256": "5" * 64,
+            "predictions": [{**{k: r[k] for k in ("sample_id", "source_image_id", "source_query_id", "split")},
+                "text_sha256": hashlib.sha256(r["text"].encode()).hexdigest(),
+                "parsing": {"entities": [], "relations": []}} for r in gold]}
+        parser = self.root / "parser-predictions.json"
+        write_json(parser, payload)
+        checkpoint = self.checkpoint("with-parser")
+        output = self.root / "with-parser"
+        export_text_lora(checkpoint, self.model_dir, self.index, self.protocol, output,
+                         semantic_protocol=self.semantic, parsing_predictions=parser)
+        scores = read_json(output / "semantic-scores.json")
+        self.assertEqual(scores["predictions"][0]["parsing"], {"entities": [], "relations": []})
+        self.assertEqual(scores["parsing_predictor"]["file_sha256"], file_digest(parser))
+        payload["predictions"][0]["text_sha256"] = "0" * 64
+        write_json(parser, payload)
+        with self.assertRaisesRegex(ValueError, "bind"):
+            export_text_lora(checkpoint, self.model_dir, self.index, self.protocol, self.root / "bad-parser",
+                             semantic_protocol=self.semantic, parsing_predictions=parser)
+        self.assertFalse((self.root / "bad-parser").exists())
 
     def test_receipt_and_run_identity_rejections(self):
         output = self.export("identity")

@@ -1,0 +1,47 @@
+"use strict";
+// Synthetic UI-state tests only. Never write fabricated human research data.
+const assert = require("node:assert/strict");
+require("../src/fgir/semantic-human-review.js");
+const api = globalThis.SemanticHumanReview;
+const assistant = {status:"annotated",annotator:"synthetic-assistant",annotator_kind:"assistant",image_sha256:"0".repeat(64),disputes:[]};
+const record = {schema_version:"synthetic",sample_id:"synthetic-source",source_image_id:"synthetic-image",text:"Synthetic fixture only.",split:"val",assigned_to:"A",provenance:{name:"synthetic-fixture"},source_visual_label:"supported",review:assistant,
+  variants:[{id:"v1",visual_label:"contradicted",naturalness:"acceptable",review:assistant}],
+  units:[{id:"u1",variant_id:"v1",review:assistant}]};
+const input = {name:"synthetic-human-A",notes:"Synthetic test only, not a real attestation.",stage:"initial",date:"2026-10-30",sourceLabel:"supported",confirmed:["source","parsing","variant:v1","unit:u1"],variants:{v1:{visual:"contradicted",naturalness:"acceptable"}}};
+const clone = x => JSON.parse(JSON.stringify(x));
+assert.throws(()=>api.apply(record,{...input,confirmed:["source"]}),/逐项确认/);
+assert.throws(()=>api.apply(record,{...input,name:"Codex"}),/真人姓名/);
+assert.throws(()=>api.apply(record,{...input,notes:""}),/自己的看图依据/);
+assert.throws(()=>api.apply(record,{...input,stage:"independent"}),/先有真人初标/);
+const initial = api.apply(record,input);
+assert.equal(record.review.annotator_kind,"assistant");
+assert.equal(initial.review.annotator_kind,"human");
+assert.equal(initial.review.previous_review.annotator_kind,"assistant");
+assert.ok(initial.variants.every(v=>v.review.annotator === "synthetic-human-A"));
+assert.throws(()=>api.apply(initial,{...input,stage:"independent"}),/不同真人/);
+const secondInput = {...input,name:"synthetic-human-B",stage:"independent"};
+const independent = api.apply(initial,secondInput);
+assert.equal(independent.review.status,"reviewed");
+assert.equal(independent.review.reviewer,"synthetic-human-B");
+assert.deepEqual(independent.review.disputes,[]);
+const disagreed = api.apply(initial,{...secondInput,variants:{v1:{visual:"uncertain",naturalness:"acceptable"}}});
+assert.equal(disagreed.variants[0].review.disputes[0].kind,"human_label_disagreement");
+assert.deepEqual(disagreed.variants[0].review.previous_review.disputes,[]);
+assert.throws(()=>api.apply(disagreed,{...secondInput,stage:"adjudication"}),/第三位真人/);
+const resolved = api.apply(disagreed,{...secondInput,name:"synthetic-human-C",stage:"adjudication",variants:{v1:{visual:"uncertain",naturalness:"acceptable"}}});
+assert.deepEqual(resolved.variants[0].review.disputes,[]);
+assert.equal(resolved.variants[0].review.previous_review.disputes.length,1);
+assert.equal(resolved.variants[0].review.adjudicator,"synthetic-human-C");
+const newInitial = api.apply(independent,input);
+assert.equal(newInitial.review.status,"annotated");
+assert.equal(newInitial.review.reviewer,undefined);
+assert.equal(newInitial.review.previous_review.reviewer,"synthetic-human-B");
+const excluded = api.exclude(initial,"v1","synthetic-human-B","Synthetic disagreement only.","2026-10-30");
+assert.equal(excluded.variants.length,0);
+assert.equal(excluded.units.length,0);
+assert.equal(excluded.review_exclusions[0].original_units.length,1);
+assert.equal(excluded.review.disputes[0].kind,"human_exclusion_disagreement");
+assert.throws(()=>api.assertSource(record,{...record,assigned_to:"B"}),/分配/);
+assert.throws(()=>api.assertSource(record,{...record,provenance:{name:"changed"}}),/生成依据/);
+api.assertSource(record,clone(record));
+console.log("Synthetic review UI transformations passed: explicit confirmations, identity, independence, disagreements, third-person adjudication, exclusion history and immutable provenance.");

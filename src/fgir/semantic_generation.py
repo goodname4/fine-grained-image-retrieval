@@ -14,6 +14,8 @@ import hashlib
 import os
 import random
 import re
+import json
+import sys
 from pathlib import Path
 
 from .data import file_digest
@@ -62,6 +64,43 @@ ADDITION_PAIRS = (
 
 LEXICON_LOW = {word.casefold() for _, word in LEXICON}
 DRAFT_REVIEW = {"status": "draft", "disputes": []}
+
+# Conservative grammatical coverage, not a visual truth classifier. Only
+# singular animate participants can reverse these predicates without turning
+# an object/location into an implausible agent or changing verb agreement.
+ANIMATE_NOUNS = {"man", "woman", "boy", "girl", "child", "person", "dog", "cat",
+                 "puppy", "horse", "cow", "sheep", "bird", "gull", "duck",
+                 "doberman", "chihuahua", "poodle", "retriever", "collie"}
+REVERSIBLE_ACTIONS = {"chases", "follows", "walks", "is chasing", "is following",
+                      "chasing", "following"}
+EVENT_LOCATION = re.compile(r"\s+(?:in|on|through|across|around|along) (?:a |the )?"
+                            r"(?:(?:grassy|thick|deep|dirt|snowy|sandy|paved) )*"
+                            r"(?:grass|sand|snow|field|beach|pen|enclosure|water|park|path|road|street)\s*$", re.I)
+
+
+def _attribute_class(attr):
+    value = normalized(attr["value"])
+    if value in {normalized(w) for w in COLOR_WORDS}:
+        return "color"
+    if value in {normalized(w) for w in SIZE_WORDS}:
+        return "size"
+    return None
+
+
+def _role_identity(phrase):
+    # Indefinite referents cannot be distinguished merely by renaming one
+    # "another": a dog chasing another dog remains the same proposition.
+    return re.sub(r"^(?:a|an|the|another|one)\s+", "", normalized(phrase))
+
+
+def _singular_animate(phrase):
+    words = re.findall(r"[a-z]+", phrase.casefold())
+    if any(w in {"toy", "statue", "photo", "picture", "drawing"} for w in words):
+        return False
+    head_words = words[:next((i for i, word in enumerate(words) if word in ("in", "with")), len(words))]
+    return bool(head_words) and head_words[-1] in ANIMATE_NOUNS and sum(w in ANIMATE_NOUNS for w in words) == 1 and not any(
+        w in {"two", "three", "four", "many", "and", "or", "while", "as", "which", "that", "it", "its", "their"}
+        or w in VERBISH or w in AUX for w in words)
 
 
 def _find_all(text, needle):
@@ -141,10 +180,9 @@ def _find_entity(entities, phrase):
     for entity in entities:
         if normalized(entity["head"]) == phrase_norm:
             return entity
-    for entity in entities:
-        if _contains_word(entity["head"], phrase_norm.split(" ")[-1]):
-            return entity
-    return None
+    matches = [entity for entity in entities if _contains_word(entity["head"], phrase_norm)
+               or _contains_word(phrase, normalized(entity["head"]))]
+    return matches[0] if len(matches) == 1 else None
 
 
 def parse_lines(output, caption):
@@ -160,6 +198,10 @@ def parse_lines(output, caption):
         rest = rest.strip()
         if kind == "ENTITY":
             hit = anchor(rest, caption)
+            low = normalized(rest.replace("_", " "))
+            if low in STOPWORDS | LEXICON_LOW | VERBISH | AUX:
+                rejects.append({"stage": "parse", "item": raw, "reason": "standalone attribute, function word or action is not an entity"})
+                continue
             if hit is None or len(rest) > 0.8 * len(caption):
                 rejects.append({"stage": "parse", "item": raw, "reason": "entity phrase not uniquely anchored or implausibly long"})
                 continue
@@ -177,7 +219,7 @@ def parse_lines(output, caption):
             owner = parts[0].split(":", 1)[1].strip()
             name = re.sub(r"\s+", "_", parts[1].replace("_", " ").strip())
             hit = anchor(parts[2], caption)
-            if not name or hit is None:
+            if not owner or not name or hit is None:
                 rejects.append({"stage": "parse", "item": raw, "reason": "attribute name or value not anchorable"})
                 continue
             attributes.append((owner, {"name": name, "value": caption[hit[0]:hit[1]], "span": list(hit)}))
@@ -188,6 +230,10 @@ def parse_lines(output, caption):
                 continue
             subject = parts[0].split(":", 1)[1].strip()
             middle = parts[1:-1]
+            if not subject or any(not phrase for phrase in parts[1:]):
+                rejects.append({"stage": "parse", "item": raw,
+                                "reason": "relation subject, predicate and object fields must be nonempty"})
+                continue
             if subject.split()[0].casefold() in RELATION_ARG_PREFIXES:
                 rejects.append({"stage": "parse", "item": raw, "reason": "relation argument starts with a function word"})
                 continue
@@ -195,6 +241,7 @@ def parse_lines(output, caption):
             # anchorable noun phrases from the middle as plain entities.
             for phrase in middle[1:]:
                 if (phrase.split()[0].casefold() in RELATION_ARG_PREFIXES or _phrase_verbish(phrase)
+                        or normalized(phrase) in STOPWORDS | LEXICON_LOW | AUX
                         or len(phrase) > 0.8 * len(caption)):
                     continue
                 hit = anchor(phrase, caption)
@@ -238,7 +285,8 @@ def parse_lines(output, caption):
                 continue
             predicate = middle[0]
             predicate_hit = anchor(predicate, caption)
-            if predicate_hit is None:
+            if (predicate_hit is None or normalized(predicate) in LEXICON_LOW | {"and", "or"}
+                    or not subject_hit[1] <= predicate_hit[0] < predicate_hit[1] <= object_hit[0]):
                 predicate_hit = _extract_verb_span(caption, subject_hit[1], object_hit[0])
                 if predicate_hit is None:
                     rejects.append({"stage": "parse", "item": raw,
@@ -253,8 +301,10 @@ def _next_noun(caption, position):
     for match in re.finditer(r"[A-Za-z]+", caption[position:]):
         token = match.group(0)
         low = token.casefold()
-        if low in STOPWORDS or low in LEXICON_LOW:
+        if low in LEXICON_LOW or low == "and":
             continue
+        if low in STOPWORDS or low in VERBISH or low in AUX:
+            return None, None
         return token, position + match.start()
     return None, None
 
@@ -278,9 +328,6 @@ def lexicon_attributes(caption, entities):
         if owner is None:
             owner = next((e for e in entities if e["span"][0] <= start and _contains_word(e["head"], noun)), None)
         if owner is None:
-            preceding = [e for e in entities if e["span"][1] <= start and start - e["span"][1] <= 20]
-            owner = max(preceding, key=lambda e: e["span"][1]) if preceding else None
-        if owner is None:
             rejects.append({"stage": "attributes", "item": value, "reason": "no anchored entity owns this value"})
             continue
         name = f"{noun}_{classes[value.casefold()]}"
@@ -301,6 +348,10 @@ def build_variants(caption, entities, relations, paraphrase, rng):
     for i in range(len(attribute_items)):
         for j in range(i + 1, len(attribute_items)):
             (e1, a1), (e2, a2) = attribute_items[i], attribute_items[j]
+            # Same-owner color conjunction permutations preserve meaning;
+            # cross-class swaps (young/red, large/black) are malformed.
+            if e1["id"] == e2["id"] or not _attribute_class(a1) or _attribute_class(a1) != _attribute_class(a2):
+                continue
             if normalized(a1["value"]) == normalized(a2["value"]):
                 continue
             (s1, f1), (s2, f2) = a1["span"], a2["span"]
@@ -329,7 +380,7 @@ def build_variants(caption, entities, relations, paraphrase, rng):
             units.append({"id": "u-binding", "type": "entity", "entity_ids": entity_ids, "span": [lo, hi],
                           "text": before, "foil": after, "variant_id": "v-binding", "review": dict(DRAFT_REVIEW)})
     else:
-        rejects.append({"stage": "binding", "item": "attribute swap", "reason": "no two distinct attribute values to swap"})
+        rejects.append({"stage": "binding", "item": "attribute swap", "reason": "no distinct-owner same-class attribute values to swap"})
 
     direction_candidates = []
     for relation in relations:
@@ -344,13 +395,23 @@ def build_variants(caption, entities, relations, paraphrase, rng):
         else:
             object_np = tail.strip()
             end = len(caption)
+        # Preserve a small, explicit class of event-location adjuncts after
+        # the swapped participants. Never detach clothing/ownership phrases,
+        # which would silently change a second binding condition.
+        location = EVENT_LOCATION.search(caption[p1:end])
+        location_suffix = bool(location and p1 + location.start() >= object_["span"][1])
+        if location_suffix:
+            end = p1 + location.start()
+            object_np = caption[p1:end].strip()
         predicate = caption[p0:p1]
-        finite_verb = (" " not in predicate and not predicate.endswith(("ing", "ed"))
-                       and predicate.casefold() not in AUX)
-        if (not subject_np or not object_np or not finite_verb
+        if (not subject_np or not object_np or normalized(predicate) not in REVERSIBLE_ACTIONS
+                or not _singular_animate(subject_np) or not _singular_animate(object_np)
+                or (not location_suffix and caption[end:].strip() not in ("", ".", "!", "?"))
+                or not subject["span"][1] <= p0 < p1 <= object_["span"][0]
                 or any(char in ".,!?;" for char in subject_np + object_np)
                 or object_np.split()[0].casefold() in EXCLUDED_OBJECT_PREFIXES
                 or normalized(subject_np) == normalized(object_np)
+                or _role_identity(subject_np) == _role_identity(object_np)
                 or _word_occurrences(subject_np, subject["head"]) != 1
                 or _word_occurrences(object_np, object_["head"]) != 1
                 or _contains_word(object_np, subject["head"]) or _contains_word(subject_np, object_["head"])):
@@ -369,7 +430,7 @@ def build_variants(caption, entities, relations, paraphrase, rng):
                       "span": [0, len(caption)], "text": caption, "foil": after + caption[end:],
                       "variant_id": "v-direction", "review": dict(DRAFT_REVIEW)})
     else:
-        rejects.append({"stage": "direction", "item": "relation direction swap", "reason": "no simple subject-verb-object layout to reverse"})
+        rejects.append({"stage": "direction", "item": "relation direction swap", "reason": "no conservative singular animate subject-action-object layout to reverse"})
 
     clean = " ".join(paraphrase.split()).strip().strip('`"\'')
     if not clean:
@@ -386,7 +447,10 @@ def build_variants(caption, entities, relations, paraphrase, rng):
                          "review": dict(DRAFT_REVIEW)})
 
     true_add, false_add = rng.choice(ADDITION_PAIRS)
+    # An unpunctuated source must not be fused with the added sentence.
+    separator = "" if caption.rstrip().endswith((".", "!", "?")) else "."
     for kind, detail, variant_id in (("true_addition", true_add, "v-add-true"), ("false_addition", false_add, "v-add-false")):
+        detail = separator + detail
         variants.append({"id": variant_id, "type": kind, "text": caption + detail, "target_unit_id": "sentence",
                          "phenomenon": "false_addition", "semantic_relation": "changed",
                          "visual_label": "uncertain", "naturalness": "uncertain", "control_pair_id": "addition-pair",
@@ -473,6 +537,10 @@ def generate_semantics(samples, bundle, data_root, output, backend, prompts_path
                        code_revision="working-tree", limit=None):
     if type(seed) is not int or (limit is not None and (type(limit) is not int or limit <= 0)):
         raise ValueError("seed must be an integer and limit a positive integer")
+    # Reject invalid source bindings before loading/running a local model.
+    validate_semantics(samples, bundle, "draft", data_root)
+    if Path(output).exists():
+        raise ValueError(f"output directory already exists: {output}")
     prompts = read_json(prompts_path)
     if not isinstance(prompts, dict) or "parse" not in prompts or "paraphrase" not in prompts:
         raise ValueError("unsupported generation prompts file")
@@ -480,14 +548,26 @@ def generate_semantics(samples, bundle, data_root, output, backend, prompts_path
     rows = read_jsonl(samples)
     if limit is not None:
         rows = rows[:limit]
+    source_files = sorted(Path(__file__).parent.glob("*.py"))
+    source_bytes = {f"fgir/{p.name}": p.read_bytes() for p in source_files}
+    source_digests = {name: hashlib.sha256(value).hexdigest() for name, value in source_bytes.items()}
+    source_sha256 = hashlib.sha256(json.dumps(source_digests, sort_keys=True,
+                                            separators=(",", ":")).encode()).hexdigest()
     results, rejections, raw_outputs = [], [], []
     for row in rows:
         record, rejects, raw = generate_record(row, backend, prompts, prompts_sha256, seed, code_revision)
+        record["provenance"]["source_snapshot_sha256"] = source_sha256
         results.append(record)
         rejections.append({"sample_id": row["sample_id"], "items": rejects})
         raw_outputs.append({"sample_id": row["sample_id"], "parse_output": raw["parse_output"],
                             "paraphrase_output": raw["paraphrase_output"]})
+        print(f"semantic candidates: {len(results)}/{len(rows)} ({row['sample_id']})", file=sys.stderr, flush=True)
     with new_directory(output) as target:
+        (target / "source" / "fgir").mkdir(parents=True)
+        for name, value in source_bytes.items():
+            (target / "source" / name).write_bytes(value)
+        write_json(target / "source-manifest.json", {"schema_version": "fgir-source-snapshot-v1",
+                   "sha256": source_sha256, "files": source_digests})
         write_jsonl(target / "samples.work.jsonl", results)
         write_jsonl(target / "rejections.jsonl", rejections)
         write_jsonl(target / "raw-outputs.jsonl", raw_outputs)
@@ -496,13 +576,15 @@ def generate_semantics(samples, bundle, data_root, output, backend, prompts_path
         summary = [{"sample_id": row["sample_id"], "entities": len(row["entities"]),
                     "attributes": sum(len(e["attributes"]) for e in row["entities"]),
                     "relations": len(row["relations"]), "variants": [v["id"] for v in row["variants"]],
-                    "units": len(row["units"]), "rejections": len(items), "notes": row["generation_notes"]}
+                    "units": len(row["units"]), "rejections": len(items["items"]), "notes": row["generation_notes"]}
                    for row, items in zip(results, rejections)]
         write_json(target / "generation.json", {
             "schema_version": "fgir-semantic-generation-v1",
             "generator": {**backend.provenance(), "prompt_sha256": prompts_sha256},
             "backend": getattr(backend, "describe", lambda: {})(),
             "prompts_sha256": prompts_sha256, "seed": seed, "code_revision": code_revision,
+            "source_snapshot_sha256": source_sha256,
+            "source_manifest_sha256": file_digest(target / "source-manifest.json"),
             "lexicon": {"color": list(COLOR_WORDS), "size": list(SIZE_WORDS)},
             "addition_pairs": [list(pair) for pair in ADDITION_PAIRS],
             "determinism": "greedy decoding; per-record template choices seeded by random.Random(f'{seed}:{sample_id}')",
@@ -546,7 +628,10 @@ class GenerationBackend:
 class LocalLmBackend(GenerationBackend):
     """Lazy transformers backend; weights digest computed from the real files."""
 
-    def __init__(self, model_id=DEFAULT_MODEL_ID, allow_download=True):
+    def __init__(self, model_id=DEFAULT_MODEL_ID, allow_download=True, threads=4):
+        if type(threads) is not int or threads < 1:
+            raise ValueError("threads must be a positive integer")
+        self.threads = threads
         self.model_id = model_id
         self._model = None
         self._tokenizer = None
@@ -592,10 +677,12 @@ class LocalLmBackend(GenerationBackend):
         if self._model is None:
             import torch
             import transformers
-            self._tokenizer = transformers.AutoTokenizer.from_pretrained(self.snapshot_dir)
-            self._model = transformers.AutoModelForCausalLM.from_pretrained(self.snapshot_dir)
+            torch.set_num_threads(self.threads)
+            self._tokenizer = transformers.AutoTokenizer.from_pretrained(self.snapshot_dir, local_files_only=True)
+            self._model = transformers.AutoModelForCausalLM.from_pretrained(self.snapshot_dir, local_files_only=True)
             self._model.eval()
-            self._environment = {"torch": torch.__version__, "transformers": transformers.__version__, "device": "cpu"}
+            self._environment = {"torch": str(torch.__version__), "transformers": transformers.__version__,
+                                 "device": "cpu", "threads": self.threads}
 
     def generate(self, messages, max_new_tokens, seed):
         self._ensure_loaded()

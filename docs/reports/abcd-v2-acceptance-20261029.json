@@ -1,0 +1,237 @@
+{
+  "date": "2026-10-29",
+  "executor_kind": "assistant",
+  "scope": "ABCD research-v2 acceptance; no human review, formal training or test evaluation",
+  "git_head": "526374eaf7203111e92b489cf5cbbbcc3416c7f5",
+  "environment": {
+    "python": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]",
+    "executable": "C:\\Users\\m1307\\Desktop\\fine-grained-image-retrieval\\.venv-abcd-acceptance\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "torch": "2.11.0+cpu",
+      "numpy": "2.4.1",
+      "transformers": "4.57.6",
+      "PIL": "12.3.0"
+    }
+  },
+  "tests": {
+    "tests_run": 173,
+    "passed": 172,
+    "failures": [],
+    "errors": [],
+    "skips": [
+      {
+        "test": "test_symlink_escape (test_data.DataTests.test_symlink_escape)",
+        "reason": "symlink creation unavailable on this platform"
+      }
+    ],
+    "cli_help_count": 13,
+    "cli_help_ok": true
+  },
+  "real_source_audit": {
+    "schema_version": "fgir-semantic-audit-v1",
+    "purpose": "draft",
+    "data_kind": "real",
+    "sample_count": 30,
+    "source_image_count": 30,
+    "splits": {
+      "val": 30
+    },
+    "review_status": {
+      "annotated": 8,
+      "draft": 22
+    },
+    "source_visual_labels": {
+      "supported": 4,
+      "uncertain": 26
+    },
+    "records_without_entities": 30,
+    "records_without_variants": 30,
+    "unit_count": 0,
+    "variant_types": {},
+    "variant_visual_labels": {},
+    "phenomena": {},
+    "samples_sha256": "33d44c2bd2c8e142e768bd6544fa0d664a83b1bd4b9ddd7b6dd59cedfbc49beb",
+    "source_manifest_sha256": "a7f7d25d5017fdb62c150885da7bc3de3a8aea1dd2e40fc06d1da3ea6296dc0d",
+    "image_bytes_checked": true,
+    "limitation": "Structural checks do not establish semantic equivalence or visual truth. Review identities are attestations, not authentication."
+  },
+  "unreviewed_gates": {
+    "real-eval": {
+      "exit_code": 2,
+      "reason": "python.exe -m fgir: error: not independently reviewed: semantic:2883907436_82bf4a36b8#3"
+    },
+    "real-train": {
+      "exit_code": 2,
+      "reason": "python.exe -m fgir: error: training input must come only from train"
+    },
+    "freeze-unreviewed": {
+      "exit_code": 2,
+      "reason": "python.exe -m fgir: error: not independently reviewed: semantic:2883907436_82bf4a36b8#3",
+      "output_exists": false
+    }
+  },
+  "preflight": {
+    "status": "BLOCKED",
+    "missing": [
+      {
+        "owner": "B/C",
+        "path": "models\\clip-vit-base-patch32",
+        "needed_for": "explicit local CLIP weights/tokenizer"
+      },
+      {
+        "owner": "B",
+        "path": "data\\features\\clip-vit-base-patch32\\train.images.npz",
+        "needed_for": "raw train image cache"
+      },
+      {
+        "owner": "B-V2-02",
+        "path": "data\\semantic\\train-verified-v1\\samples.jsonl",
+        "needed_for": "verified train semantic samples"
+      },
+      {
+        "owner": "A-V2-04",
+        "path": "data\\semantic\\frozen-val-v1\\protocol.json",
+        "needed_for": "independently reviewed validation gold"
+      }
+    ],
+    "methods": [
+      "N0",
+      "N1",
+      "N2",
+      "N3",
+      "N2-no-relation"
+    ],
+    "control_policy": "same verified cohort, source/paraphrase pool, edit IDs, token forwards, LoRA structure and fixed update/validation budget; only objective changes"
+  },
+  "artifact_inventory": [
+    {
+      "path": "data/semantic/pilot-val-assisted-v1/samples.work.jsonl",
+      "exists": true,
+      "sha256": "33d44c2bd2c8e142e768bd6544fa0d664a83b1bd4b9ddd7b6dd59cedfbc49beb"
+    },
+    {
+      "path": "data/semantic/pilot-val-candidates-v1/samples.work.jsonl",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "data/semantic/train-verified-v1/samples.jsonl",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "data/semantic/frozen-val-v1/protocol.json",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "models/clip-vit-base-patch32",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "data/features/clip-vit-base-patch32/train.images.npz",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "artifacts/c-v2/c-v2-development-handoff-v1.zip",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "artifacts/c-v2/n0-smoke-seed42-v2/best.pt",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "artifacts/c-v2/n0-smoke-seed42-d-rebuild-v1/best.pt",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "artifacts/d-v2/e0-val/index.npz",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "artifacts/d-v2/n0-development/receipt.json",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "dist/fgir-d-v2-ready-windows.zip",
+      "exists": false,
+      "sha256": null
+    }
+  ],
+  "findings": [
+    {
+      "id": "B-V2-01-empty-relation",
+      "priority": "P2",
+      "status": "open",
+      "probes": [
+        {
+          "model_output": "RELATION: | chases | dog",
+          "exception": "IndexError",
+          "message": "list index out of range"
+        },
+        {
+          "model_output": "RELATION: cat | chases |",
+          "exception": "IndexError",
+          "message": "list index out of range"
+        },
+        {
+          "model_output": "RELATION: cat | chases || dog",
+          "exception": "IndexError",
+          "message": "list index out of range"
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "src\\fgir\\__init__.py": "cd13401f4bb45a56de235200ac59eeeb319e46ae81d1c34547c6afde1263cebe",
+    "src\\fgir\\__main__.py": "89c1d2a22b8d462e5036ef52bf8e17d67822ad4eada436ed6961ba378048d97d",
+    "src\\fgir\\adaptation.py": "067a2b1deb9c00e8c1bd12b5dab5fa8410a6d589bc45883b7fd5d9cd3ffd33ec",
+    "src\\fgir\\adapters.py": "48dbfff333885eeaac50e32fe20808f0cb5fcef94d9e17c190aa0a7d768eaf3e",
+    "src\\fgir\\analysis.py": "1858769e6e1846a7f2c9e9f38763b4b3cea3d4c2f9acfca436d9ec88eefec733",
+    "src\\fgir\\annotations.py": "e0d1dc33e74e1143cd943e667c0bb0cc81e6d57340375926413bb0e55a2cdfca",
+    "src\\fgir\\benchmark.py": "c1342994e6406f3240f67549ea6f45aeecf0cde0aa23a8c2e961e5d0071004bc",
+    "src\\fgir\\commands.py": "6638c427d2b14f1e1c31c384b49cb9c4596aa24fb1663d4c6a0e8622f082e9e8",
+    "src\\fgir\\contracts.py": "9c037ee68d29b097bce1fc9dbc5dd777d6328c1aa20c3e06114d2317ebdbb8f8",
+    "src\\fgir\\data.py": "6a6ade5f6ba86145a094ca2cdf1edf10804d881e3a557c8a8ecce93623e0887f",
+    "src\\fgir\\dataset.py": "b7ae6b40b177c62dbafe234ee17be8ddab1ad1d9635414234d97ef63b8198edb",
+    "src\\fgir\\download.py": "95951cecd1f51a9b9f3006e4dee6ad1e0b306558beb93397f306c010d7955b47",
+    "src\\fgir\\encoding.py": "6cc8fbbd6879a9622f5ba87813e5f0ebbe199d782c49ee744eb7c7552a3c60d7",
+    "src\\fgir\\evaluation.py": "813d8868f5c9d3229b69e1fc837e00ce2b41179ef89ebfcc386acd26124a0db9",
+    "src\\fgir\\experiments_c.py": "4d14afc103411da0d5db886d80d15ffccdb3d803cb5a7acb5821a9b6be1d8c3b",
+    "src\\fgir\\features.py": "3e57e119949e32d4bac17233ee8e30d016f2e0ff882da00b4197f3f14571762a",
+    "src\\fgir\\files.py": "13c226e36c9cc72c1c3fed4cb0540ce7b361f7ee24a44f1f66b4c7bfdd67b481",
+    "src\\fgir\\handoff.py": "f494288083e8a6167acab3138ba9b61ec1e32a338320d44e6e4d6b8ce82df2dc",
+    "src\\fgir\\losses.py": "ed22639a12e1f9118402aa58604f74f7adc6815947eef3eeb0698900a9ef4be5",
+    "src\\fgir\\metrics.py": "e1ebaa7ff29d45fa2170e99ad6eda9b582e55e5fd7d8cb30cfa500f276a3febe",
+    "src\\fgir\\negatives.py": "3e761f54d3823ebb092e4e85ed94a6ee93233d91a1715a67556a33a6aa5595f7",
+    "src\\fgir\\pipeline.py": "66449daf3dabd2582acf579eaf8a42d5a9fd9b6ba306edce53ce9a5975d544df",
+    "src\\fgir\\retrieval.py": "5471f9f471653abf1f4fbcc7deab1b84101cca7ce71d051d511369904fc5bc95",
+    "src\\fgir\\run_semantic_experiments.py": "368788af3a6f8ee26bbd18c17730abc553cead539f0c1f1c760ff03a29b9938f",
+    "src\\fgir\\runs.py": "b7a42e719983e70f534094432791467b0811e17bd68353995e53df6118ea4249",
+    "src\\fgir\\semantic_commands.py": "f91881e272e6adbbd69e41d7dcaf7643d8ec2794cfceaac3371752af5a5c45e3",
+    "src\\fgir\\semantic_data.py": "e8639a7f2c6eda13530f354fcc12de95b42daf423977444523b977da769444e6",
+    "src\\fgir\\semantic_evaluation.py": "d063986f50cc79d5544c409797dcb181df17832a79ea3ab236ffd66a98a0d0c6",
+    "src\\fgir\\semantic_generation.py": "0c150cd756622b60f6e55df4f2d0cea175a3508fe6f970ef0ce1c8ee0270917f",
+    "src\\fgir\\semantic_losses.py": "252e72398281b81e1293b059ecccc54252ed7b7ad46e6e5eb77596788e457b16",
+    "src\\fgir\\semantic_review.py": "6df97d7f3001a75edc6efc0829474d87f001d976585b5eb2e1e8735c3f4a23b5",
+    "src\\fgir\\service.py": "de446a53846c9c13e2990a7e124f1d547ff07e614012d2b0b97474450033b7d5",
+    "src\\fgir\\statistics.py": "35c7af1af37f76e37cdfeaa808022d6ddbc13c534dbb6df2254b684fe674ac7b",
+    "src\\fgir\\text_artifacts.py": "fb2c16945e89d5e9065cd617f025914f10a64a4f567f25ca554197825c149610",
+    "src\\fgir\\text_commands.py": "2993eb2deaff71eca8222c48d34e9c596b24eb29fe3f80d40c57c49829da6398",
+    "src\\fgir\\text_export.py": "ed715699819a4395ca835e2b70ce999fd345252191ba7605d7d120ab7ff2edd1",
+    "src\\fgir\\text_lora.py": "35a4ff79f402091ba9a9fc75d12b8e3d9aff587291a0966db8b074f7d1c75499",
+    "src\\fgir\\text_training.py": "452df8799881347226c662b9cc13ec1f1c1ab7f7f2dd0ab1820960b0056236ac",
+    "src\\fgir\\text_training_data.py": "ed2613aaad0e3ecd33dece26315fe02e88211c3e6c878471f2359e6cb7f1a6b8",
+    "src\\fgir\\training.py": "4b6ca0f719015b84a757091db667a37e101f611d41b1c8239e3ce5463d353a6b",
+    "src\\fgir\\training_data.py": "a7d89ae754c988bbaf0eb5d7f283c294c0d2d1c78d9869c2cc9030b6db90d616"
+  },
+  "evidence_directory": "artifacts/abcd-v2-acceptance-20261029-v1"
+}

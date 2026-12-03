@@ -1,14 +1,17 @@
 """B's generation pipeline tests: scripted backend, no model weights needed."""
 
 import hashlib
+import random
 from pathlib import Path
 import tempfile
 import unittest
 
 from fgir.data import file_digest
-from fgir.files import read_jsonl, write_json, write_jsonl
+from fgir.files import read_json, read_jsonl, write_json, write_jsonl
 from fgir.semantic_data import validate_semantics
-from fgir.semantic_generation import GenerationBackend, LocalLmBackend, generate_semantics
+from fgir.semantic_generation import GenerationBackend, LocalLmBackend, generate_semantics, parse_lines, build_variants, lexicon_attributes, _find_entity
+from fgir.semantic_train import prepare_semantic_train, export_semantic_train
+from fgir.semantic_parsing import export_generation_parsing, load_parsing_predictions
 
 CAPTION = "A man in a red shirt walks a black dog."
 PROMPTS = {"schema_version": "fgir-semantic-generation-prompts-v1",
@@ -54,7 +57,8 @@ class GenerationTests(unittest.TestCase):
         (data / "images").mkdir(parents=True)
         captions = {"val-b": ["A black dog runs in a park."]}
         manifest = []
-        for image_id, split in (("train-a", "train"), ("val-a", "val"), ("val-b", "val"), ("test-a", "test")):
+        for image_id, split in (("train-a", "train"), ("train-b", "train"), ("train-c", "train"),
+                                ("val-a", "val"), ("val-b", "val"), ("test-a", "test")):
             image = data / "images" / f"{image_id}.ppm"
             image.write_bytes(b"P6\n2 1\n255\n\xff\x00\x00\x00\x00\xff")
             manifest.append({"image_id": image_id, "split": split, "path": f"images/{image_id}.ppm",
@@ -230,6 +234,264 @@ class GenerationTests(unittest.TestCase):
         self.assertEqual(len({v["control_pair_id"] for v in additions}), 1)
         self.assertEqual(len({v["edit"]["span"][0] for v in additions}), 1)
         validate_semantics(output / "samples.work.jsonl", self.bundle, "draft", self.data)
+
+    def test_empty_relation_fields_are_rejected_without_losing_later_valid_rows(self):
+        bad = ["RELATION: | walks | dog", "RELATION: man | walks |", "RELATION: man | walks || dog",
+               "RELATION: man | | dog", "RELATION: | |"]
+        for line in bad:
+            with self.subTest(line=line):
+                _, _, relations, rejects = parse_lines(line + "\nRELATION: man | walks | dog", CAPTION)
+                self.assertEqual(len(relations), 1)
+                self.assertEqual(rejects[0]["item"], line)
+                self.assertIn("nonempty", rejects[0]["reason"])
+        backend = self._good_backend()
+        backend.parses[CAPTION] = "\n".join(bad) + "\n" + backend.parses[CAPTION]
+        other = self._pilot_row(sample_id="semantic:val-b#0", image_id="val-b", query_id="val-b#0")
+        other["text"] = "A black dog runs in a park."
+        _, output, result = self._run(backend, rows=[self._pilot_row(), other])
+        self.assertEqual(result["records"], 2)
+        rejects = read_jsonl(output / "rejections.jsonl")[0]["items"]
+        self.assertTrue(set(bad) <= {r["item"] for r in rejects})
+
+    def test_generation_carries_verifiable_source_snapshot(self):
+        _, output, _ = self._run(self._good_backend())
+        manifest = read_json(output / "source-manifest.json")
+        for name, expected in manifest["files"].items():
+            self.assertEqual(file_digest(output / "source" / name), expected)
+        self.assertEqual(read_jsonl(output / "samples.work.jsonl")[0]["provenance"]["source_snapshot_sha256"],
+                         manifest["sha256"])
+        self.assertEqual(read_json(output / "generation.json")["source_manifest_sha256"],
+                         file_digest(output / "source-manifest.json"))
+
+    def test_rejection_summary_counts_actual_items_per_source_and_in_total(self):
+        other = self._pilot_row(sample_id="semantic:val-b#0", image_id="val-b", query_id="val-b#0")
+        other["text"] = "A black dog runs in a park."
+        backend = self._good_backend()
+        backend.parses[CAPTION] += "\nRELATION: | |\nENTITY: missing phrase\nENTITY: absent entity\nRELATION: dog | | man"
+        _, output, result = self._run(backend, rows=[self._pilot_row(), other])
+        details = {r["sample_id"]: len(r["items"]) for r in read_jsonl(output / "rejections.jsonl")}
+        summary = read_json(output / "generation.json")["summary"]
+        self.assertGreater(len(set(details.values())), 1)
+        self.assertEqual({r["sample_id"]: r["rejections"] for r in summary}, details)
+        self.assertEqual(sum(r["rejections"] for r in summary), result["rejected_items"])
+
+    def test_binding_rejects_same_owner_conjunctions_and_cross_class_swaps(self):
+        for caption, specifications in (
+            ("A blue and white dog.", [("dog", [("blue", "color"), ("white", "color")])]),
+            ("A young boy holds a red ball.", [("boy", [("young", "size")]), ("ball", [("red", "color")])]),
+        ):
+            entities = []
+            for i, (head, attrs) in enumerate(specifications):
+                entities.append({"id": f"e{i}", "head": head, "span": [caption.index(head), caption.index(head)+len(head)],
+                    "attributes": [{"name": name, "value": value, "span": [caption.index(value), caption.index(value)+len(value)]} for value, name in attrs]})
+            variants, units, rejects = build_variants(caption, entities, [], "", random.Random(42))
+            self.assertNotIn("v-binding", {v["id"] for v in variants})
+            self.assertTrue(any("same-class" in r["reason"] for r in rejects))
+
+    def test_direction_requires_reversible_animate_roles_and_preserves_progressive(self):
+        for subject, predicate, obj, expected in (
+            ("A brown dog", "is chasing", "a black dog", True),
+            ("A dog", "chases", "a toy", False),
+            ("A woman", "climbs", "a cliff", False),
+            ("A dog", "is near", "a cat", False),
+            ("A dog", "chases", "another dog", False),
+            ("Two dogs", "chase", "a cat", False),
+            ("A boy", "follows", "a girl while she runs", False),
+        ):
+            caption = f"{subject} {predicate} {obj}."
+            p0 = len(subject)+1
+            entities = [{"id": "e1", "head": subject, "span": [0,len(subject)], "attributes": []},
+                        {"id": "e2", "head": obj, "span": [p0+len(predicate)+1,len(caption)-1], "attributes": []}]
+            relations = [{"id": "r1", "subject": "e1", "object": "e2", "predicate": predicate, "span": [p0,p0+len(predicate)]}]
+            variants, units, _ = build_variants(caption, entities, relations, "", random.Random(42))
+            direction = [v for v in variants if v["id"] == "v-direction"]
+            self.assertEqual(bool(direction), expected, caption)
+            if expected:
+                self.assertEqual(direction[0]["text"], "A black dog is chasing a brown dog.")
+                self.assertEqual(direction[0]["visual_label"], "uncertain")
+                self.assertEqual(units[0]["foil"], direction[0]["text"])
+
+    def test_parser_filters_nonentities_and_out_of_gap_predicates(self):
+        entities, _, relations, rejects = parse_lines(
+            "ENTITY: red\nENTITY: in\nENTITY: walks\nENTITY: man\nENTITY: dog\nRELATION: man | red | dog", CAPTION)
+        self.assertEqual([e["head"] for e in entities], ["man", "dog"])
+        self.assertEqual(len(rejects), 3)
+        self.assertEqual(CAPTION[relations[0][2][0]:relations[0][2][1]], "walks")
+        # A predicate outside the argument gap cannot be silently borrowed.
+        _, _, relations, _ = parse_lines("RELATION: man | chases | dog", "A man with a dog chases a cat.")
+        self.assertEqual(relations, [])
+
+    def test_entity_resolution_does_not_choose_first_shared_noun(self):
+        entities = [{"head":"brown dog", "id":"e1"}, {"head":"black dog", "id":"e2"}]
+        self.assertIsNone(_find_entity(entities,"dog"))
+        self.assertIsNone(_find_entity(entities,"white dog"))
+        self.assertEqual(_find_entity(entities,"black dog")["id"],"e2")
+
+    def test_direction_preserves_event_location_without_moving_clothing(self):
+        caption = "A brown dog is chasing a black dog on the sand ."
+        entities = [{"id": "e1", "head": "brown dog", "span": [2,11], "attributes": []},
+                    {"id": "e2", "head": "black dog", "span": [25,34], "attributes": []}]
+        relation = {"id": "r1", "subject": "e1", "object": "e2", "predicate": "is chasing", "span": [12,22]}
+        variants, units, _ = build_variants(caption, entities, [relation], "", random.Random(42))
+        direction = next(v for v in variants if v["id"] == "v-direction")
+        self.assertEqual(direction["text"], "A black dog is chasing a brown dog on the sand .")
+        self.assertEqual(units[0]["foil"], direction["text"])
+        self.assertEqual(direction["visual_label"], "uncertain")
+
+    def test_lexicon_does_not_attach_unowned_color_to_nearby_person(self):
+        caption = "A woman in red is standing."
+        entities = [{"id": "e1", "head": "woman", "span": [2, 7], "attributes": []}]
+        lexicon_attributes(caption, entities)
+        self.assertEqual(entities[0]["attributes"], [])
+
+    def test_addition_starts_a_sentence_for_unpunctuated_sources(self):
+        caption = "A brown dog"
+        variants, _, _ = build_variants(caption, [], [], "", random.Random(42))
+        self.assertTrue(all(v["text"].startswith(caption + ". ") for v in variants))
+
+    def test_parser_predictions_bind_uncorrected_model_output_not_gold(self):
+        _, generated, _ = self._run(self._good_backend())
+        path = generated / "samples.work.jsonl"
+        rows = read_jsonl(path)
+        output = self.root / "parser"
+        export_generation_parsing(path, output)
+        prediction_path = output / "predictions.json"
+        selected, provenance = load_parsing_predictions(prediction_path, rows,
+            file_digest(self.bundle / "manifest.jsonl"), "synthetic")
+        self.assertEqual(selected[rows[0]["sample_id"]]["entities"], rows[0]["entities"])
+        self.assertEqual(provenance["file_sha256"], file_digest(prediction_path))
+        payload = read_json(prediction_path)
+        payload["predictions"][0]["text_sha256"] = "0" * 64
+        write_json(prediction_path, payload)
+        with self.assertRaisesRegex(ValueError, "bind"):
+            load_parsing_predictions(prediction_path, rows, file_digest(self.bundle / "manifest.jsonl"), "synthetic")
+        rows[0]["generation_notes"] = ["human corrected work"]
+        write_jsonl(path, rows)
+        with self.assertRaisesRegex(ValueError, "untouched"):
+            export_generation_parsing(path, self.root / "must-not-copy-gold")
+
+    def test_composite_parser_checks_component_bytes_and_keeps_provenance(self):
+        _,generated,_ = self._run(self._good_backend())
+        rows = read_jsonl(generated / "samples.work.jsonl")
+        metadata = read_json(generated / "generation.json")
+        component = {"directory":str(generated),"generator":metadata["generator"],
+            "sample_ids":[r["sample_id"] for r in rows],
+            **{key:file_digest(generated / name) for name,key in (("samples.work.jsonl","samples_sha256"),
+                ("generation.json","generation_sha256"),("receipt.json","receipt_sha256"),("raw-outputs.jsonl","raw_outputs_sha256"))}}
+        composite = self.root / "composite"
+        composite.mkdir()
+        for name in ("samples.work.jsonl","raw-outputs.jsonl","receipt.json"):
+            (composite / name).write_bytes((generated / name).read_bytes())
+        metadata["components"] = [component]
+        write_json(composite / "generation.json",metadata)
+        output = self.root / "composite-predictions"
+        export_generation_parsing(composite / "samples.work.jsonl",output)
+        prediction = read_json(output / "predictions.json")
+        self.assertEqual(prediction["generation_components"],[component])
+        self.assertEqual(prediction["predictions"][0]["parsing"]["entities"],rows[0]["entities"])
+        metadata["components"][0]["samples_sha256"] = "0"*64
+        write_json(composite / "generation.json",metadata)
+        with self.assertRaisesRegex(ValueError,"component digest mismatch"):
+            export_generation_parsing(composite / "samples.work.jsonl",self.root / "invalid-composite")
+
+    def test_independent_train_sampling_is_repeatable_and_never_selects_val_test(self):
+        first, second = self.root / "train-one", self.root / "train-two"
+        for output in (first, second):
+            prepare_semantic_train(self.bundle, self.data, output, count=3)
+        rows = read_jsonl(first / "samples.work.jsonl")
+        self.assertEqual(file_digest(first / "samples.work.jsonl"), file_digest(second / "samples.work.jsonl"))
+        self.assertEqual({r["split"] for r in rows}, {"train"})
+        self.assertEqual({r["source_image_id"] for r in rows}, {"train-a", "train-b", "train-c"})
+        self.assertTrue(all(r["review"]["status"] == "draft" for r in rows))
+        with self.assertRaisesRegex(ValueError, "exceeds"):
+            prepare_semantic_train(self.bundle, self.data, self.root / "too-large", count=4)
+        with self.assertRaisesRegex(ValueError, "already exists"):
+            prepare_semantic_train(self.bundle, self.data, first, count=3)
+
+    def _train_candidates(self, verified=False):
+        source = self.root / "train-source"
+        prepare_semantic_train(self.bundle, self.data, source, count=3)
+        self._run_counter = getattr(self, "_run_counter", 0) + 1
+        output = self.root / f"train-generated-{self._run_counter}"
+        generate_semantics(source / "samples.work.jsonl", self.bundle, self.data, output, self._good_backend(),
+                           self.prompts_path, code_revision="synthetic-training-fixture")
+        path = output / "samples.work.jsonl"
+        rows = read_jsonl(path)
+        if verified:
+            for row in rows:
+                row["source_visual_label"] = "supported"
+                for item in [row, *row["variants"], *row["units"]]:
+                    item["review"] = {"status": "annotated", "annotator_kind": "human", "annotator": "synthetic-fixture-person",
+                        "notes": "Synthetic fixture only, not real human evidence", "image_evidence": "Synthetic PPM fixture",
+                        "image_sha256": row["review"]["image_sha256"], "disputes": []}
+                for variant in row["variants"]:
+                    variant["visual_label"] = "supported" if variant["type"] in ("paraphrase", "true_addition") else "contradicted"
+                    variant["naturalness"] = "acceptable"
+            write_jsonl(path, rows)
+        return path, rows
+
+    def test_train_release_refuses_drafts_and_cross_split_before_writing(self):
+        path, rows = self._train_candidates()
+        output = self.root / "must-not-release"
+        report = export_semantic_train(path, self.bundle, self.data, output, check_only=True)
+        self.assertEqual((report["status"], report["accepted_count"], report["excluded_count"]), ("BLOCKED", 0, 3))
+        with self.assertRaisesRegex(ValueError, "blocked"):
+            export_semantic_train(path, self.bundle, self.data, output)
+        self.assertFalse(output.exists())
+        write_jsonl(path, [self._pilot_row()])
+        with self.assertRaisesRegex(ValueError, "val/test"):
+            export_semantic_train(path, self.bundle, self.data, output)
+        self.assertFalse(output.exists())
+
+    def test_train_release_binds_exact_samples_and_preserves_excluded_work(self):
+        path, rows = self._train_candidates(verified=True)
+        rows[-1]["review"] = {"status": "draft", "image_sha256": rows[-1]["review"]["image_sha256"]}
+        write_jsonl(path, rows)
+        output = self.root / "verified-release"
+        report = export_semantic_train(path, self.bundle, self.data, output)
+        self.assertEqual((report["status"], report["accepted_count"], report["excluded_count"]), ("RELEASED", 2, 1))
+        self.assertEqual(report["semantic_dataset_sha256"], file_digest(output / "samples.jsonl"))
+        self.assertEqual(read_jsonl(output / "excluded.jsonl")[0]["record"], rows[-1])
+        self.assertEqual(read_jsonl(output / "samples.jsonl"), rows[:-1])
+        validate_semantics(output / "samples.jsonl", self.bundle, "train", self.data)
+
+    def test_automatic_train_release_requires_exactly_bound_human_spotcheck(self):
+        path, rows = self._train_candidates(verified=True)
+        for row in rows:
+            for item in [row, *row["variants"], *row["units"]]:
+                item["review"].update(status="auto_verified", annotator_kind="automatic", annotator="synthetic-automatic")
+        write_jsonl(path, rows)
+        output = self.root / "automatic-release"
+        with self.assertRaisesRegex(ValueError, "human spot-check"):
+            export_semantic_train(path, self.bundle, self.data, output)
+        self.assertFalse(output.exists())
+        audit = self.root / "spotcheck.json"
+        content = {"schema_version": "fgir-semantic-training-audit-v1", "samples_sha256": "0" * 64,
+                   "reviewer_kind": "human", "reviewer": "synthetic-fixture-reviewer", "notes": "Synthetic fixture only",
+                   "sampled_sample_ids": [rows[0]["sample_id"]], "unresolved_disputes": []}
+        write_json(audit, content)
+        with self.assertRaisesRegex(ValueError, "unbound"):
+            export_semantic_train(path, self.bundle, self.data, output, audit)
+        self.assertFalse(output.exists())
+        write_json(audit, content | {"samples_sha256": file_digest(path)})
+        result = export_semantic_train(path, self.bundle, self.data, output, audit)
+        self.assertEqual(result["training_spotcheck"]["checked_samples"], 1)
+        self.assertEqual(result["semantic_dataset_sha256"], file_digest(path))
+
+    def test_train_release_rejects_assistant_and_unusable_controlled_cohort(self):
+        path, rows = self._train_candidates(verified=True)
+        for row in rows:
+            row["review"]["annotator_kind"] = "assistant"
+        write_jsonl(path, rows)
+        report = export_semantic_train(path, self.bundle, self.data, self.root / "no-assistant", check_only=True)
+        self.assertEqual(report["accepted_count"], 0)
+        self.assertTrue(all("assistant" in e["reason"] for e in report["exclusions"]))
+        for row in rows:
+            row["review"]["annotator_kind"] = "human"
+            row["variants"], row["units"] = [], []
+        write_jsonl(path, rows)
+        with self.assertRaisesRegex(ValueError, "minimal edits"):
+            export_semantic_train(path, self.bundle, self.data, self.root / "no-edits")
 
 
 if __name__ == "__main__":

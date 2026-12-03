@@ -16,6 +16,7 @@ from .files import read_json, read_jsonl
 from .handoff import load_split, training_pairs_for_epoch
 from .negatives import exclusion_groups
 from .semantic_data import validate_semantics
+from .semantic_train import verify_training_audit
 
 
 class ImageFeaturePool:
@@ -46,31 +47,6 @@ class ImageFeaturePool:
 
     def images(self, ids, device="cpu"):
         return self.features[[self.position[i] for i in ids]].to(device)
-
-
-def verify_training_audit(path, samples_path, rows):
-    """Automatic labels require a version-bound, honestly recorded human spot-check."""
-    reviews = []
-    for row in rows:
-        reviews.append(row["review"])
-        reviews.extend(item["review"] for item in row["variants"] + row["units"])
-    if any(r.get("annotator_kind") not in ("human", "automatic") for r in reviews):
-        raise ValueError("assistant annotations are not verified default training supervision")
-    if not any(r.get("annotator_kind") == "automatic" for r in reviews):
-        return None
-    if path is None:
-        raise ValueError("automatic verification requires --training-audit with real human spot-check evidence")
-    audit = read_json(path)
-    if (audit.get("schema_version") != "fgir-semantic-training-audit-v1"
-            or audit.get("samples_sha256") != file_digest(samples_path)
-            or audit.get("reviewer_kind") != "human" or not audit.get("reviewer") or not audit.get("notes")
-            or audit.get("unresolved_disputes") != []):
-        raise ValueError("invalid or unbound human training spot-check audit")
-    checked = audit.get("sampled_sample_ids")
-    if (not isinstance(checked, list) or not checked or len(checked) != len(set(checked))
-            or not set(checked) <= {row["sample_id"] for row in rows}):
-        raise ValueError("human spot-check must identify actual training sample IDs")
-    return {"sha256": file_digest(path), "checked_samples": len(checked), "total_samples": len(rows)}
 
 
 class TextTrainingCorpus:

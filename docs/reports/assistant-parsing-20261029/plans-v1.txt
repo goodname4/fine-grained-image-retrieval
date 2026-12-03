@@ -1,0 +1,142 @@
+# Assistant-authored caption parses. No human annotation or new visual review.
+# key | entities: head(name=verbatim phrase&name=value);... | entity-index~verbatim predicate~entity-index;... | questions
+# @N explicitly selects the Nth whole-word occurrence. Unary actions are action attributes; no artificial event objects.
+V00|man(age=old);belly(size=large);shopping cart(state=filled);dog;street|1~with~2;1~is next to~3;4~on~5|Does 'on the street' modify both the cart and dog? Check attachment visually.
+V01|boy;shirt(color=blue);back flip;air|1~in@1~2;1~is doing~3;3~in@2~4|
+V02|man;trick;skateboard;skate park(surface=graffiti covered)|1~performing~2;2~on~3;1~at~4|
+V03|boy(size=little&action=sitting);chair|1~in~2|
+V04|man(action=sit);woman(action=sit);table(size=small);clothing(style=colonial)|1~by~3;2~by~3;1~in~4;2~in~4|Confirm whether both people wear colonial clothing.
+V05|dog(color=black&action=lays);lawn(surface=grassy&state=covered);leaves|1~on~2;2~in~3|
+V06|snowboarder(clothing_color=red&action=wearing red);mountain(surface=snow covered)|1~is descending~2|The unary 'wearing red' is a clothing-color property; no red object is invented.
+V07|dogs(action=ran);racetrack(surface=dirt)|1~around~2|
+V08|woman(hair_color=blonde&action=is crouching);field@1; tulips(color=pink);field@2(surface=grassy);trees|1~in~2;2~of~3;1~near~4;1~near~5|
+V09|dog(role=racing&action=takes flight);jersey(color=yellow&color=black);muzzle|1~wearing~2;1~wearing~3|
+V10|girl;top(style=halter);cake;table|1~wearing~2;1~eats~3;1~at~4|
+V11|group@1;people(action=stands talking to each other);girl(count=one);bicycle;group@2|1~of~2;3~in~5;3~holds~4|The second group mention refers back to the first; exact people count is not stated.
+V12|dog(color=light colored&action=runs);path(width=narrow)|1~on~2|
+V13|woman;cliff|1~climbs up~2|
+V14|snowboarder;another|1~crashes into~2|The second snowboarder is an anaphoric 'another'; image must resolve it.
+V15|cyclist;stunt(type=jumping);park(type=skate and cycle)|1~is performing~2;2~in~3|
+V16|woman(action=bending over backwards)||
+V17|man;woman;dogs(size=small&ownership=their);event(location=outdoor)|1~walk~3;2~walk~3;1~at~4;2~at~4|
+V18|skateboarder(clothing_color=black&clothing_color=brown&clothing_color=white);skateboard(ownership=his);rail(height=low)|1~is grinding~2;2~along~3|
+V19|people(age=Young&action=sit);grass;tree(shape=crooked);blossoms(color=pink)|1~on~2;1~near~3;3~with~4|
+V20|people(count=Many);sheet(size=large);fabric;heads(ownership=their)|1~raise~2;2~of~3;2~above~4|
+V21|girl(size=tiny&action=waves);costume(type=butterfly ballet);wand(ownership=her);statue(type=nutcracker)|1~dressed in~2;1~waves~3;1~near~4|
+V22|biker;gear(color=black&scope=all);buildings;tree(foliage=no leaves)|1~is wearing~2;3~nearby~1;4~nearby~1|Negative foliage is stored verbatim as 'no leaves', not a positive leaf entity.
+V23|poodle dog(color=white);tent(color=blue)|1~is coming out of~2|
+V24|woman(action=is attempting to walk);tightrope;onlookers;lake(shore=rocky shored&action=reflecting sun);sun|1~walk~2;1~with~3;3~nearby~4;4~reflecting~5|Sun reflection and tightrope situation need visual confirmation; do not infer success from attempting.
+V25|women(count=Two&action=jump);grass;mountain|1~in~2;2~atop~3|
+V26|children(count=Two&action=play);balloon;mud;day(weather=sunny)|1~with~2;1~in~3;1~on~4|
+V27|boy;rigging;boat|1~climbs~2;2~on~3|
+V28|boy(action=spins);playground(type=park)|1~on~2|
+V29|dog;toy;grass;owner(ownership=its);background|1~chases~2;1~in@1~3;4~in@2~5|
+T000|man;vest(color=neon yellow);crate(material=wooden)|1~in~2;1~carrying~3|
+T001|surfers(count=Two);boards(ownership=their);end;walkway;others;water|1~carry~2;1~to@1~3;3~of~4;1~to join~5;5~in~6|
+T002|dolphin;water|1~above~2|
+T003|men(age=old&action=are sitting);bench|1~on~2|
+T004|girl(size=little&action=walk);coat(color=green);boy(action=walk);sled(color=red);snow|1~in@1~2;3~holding~4;1~in@2~5;3~in@2~5|
+T005|boys(count=Two);bikes(type=dirt&ownership=their);mud|1~riding~2;1~in~3|
+T006|women(count=Three&age=young&action=are playing softball)||Softball is an activity label here; do not invent a visible ball.
+T007|man(count=lone&action=climbing);side;wall(size=large&material=rock)|1~climbing~2;2~of~3|
+T008|boys(count=Five&age=young&clothing=only trunks on&action=are jumping);pool(type=swimming)|1~into~2|
+T009|dog(color=black&action=running);snow|1~through~2|
+T010|dog(color=black&color=tan);snow|1~in~2|
+T011|people(count=Three&action=stand);coats;building(color=blue)|1~in@1~2;1~in front of~3|
+T012|Skateboarder(action=jumping);fence|1~over~2|
+T013|dogs(count=Two&color=brown&action=together standing);bank;lake|1~on~2;2~of~3|
+T014|dog(color=brown);Frisbee;air|1~catching~2;2~in~3|
+T015|woman(clothing_color=white);group;people(age=young&action=making);pattern;sticks|1~directs~2;2~of~3;3~making~4;4~with~5|
+T016|girl;dress|1~is in~2|
+T017|man(age=young&action=is jumping);shorts(type=swim);wave;ocean|1~in@1~2;1~over~3;3~in@2~4|
+T018|dog(color=brown);tube(color=blue&color=yellow)|1~is running towards~2|
+T019|mother(action=run hand in hand);child(action=run hand in hand);Chinatown;City(national=American)|1~through~3;2~through~3;3~in@2~4|
+T020|boy(size=small&action=is running);area(surface=grassy)|1~through~2|
+T021|dog(color=brown@1&action=sniffing);fence;bull(color=brown@2)|1~at~2;2~of~3|Fence-of-bull may mean enclosure rather than ownership; human should choose relation scope.
+T022|greyhound dog(color=Black&action=racing);track|1~down~2|
+T023|dog@1(size=little@1&color=black@1);dog@2(size=little@2&color=black@2&reference=another);snow(depth=thick)|1~chases~2;1~through~3;2~through~3|
+T024|couple(action=sit);grass;baby;stroller|1~on~2;1~with~3;1~with~4|
+T025|Girls(action=run);ball(type=soccer);game|1~for~2;1~during~3|
+T026|dog@1(role=pet&action=standing);bank;dog@2(color=brown&reference=another);pond|1~on~2;1~is looking at~3;3~inside~4|
+T027|woman(action=sits);wall;building(style=fancy)|1~against~2;1~in~3|
+T028|man(action=balances);outfit(color=red);bike|1~in~2;1~on~3|
+T029|man;motorcycle(color=silver&color=red)|1~rides~2|
+T030|couples(count=Two&action=pose);snowman|1~with~2|
+T031|People(action=play);pyrotechnics|1~with~2|
+T032|person;airplane|1~in~2|
+T033|boy(age=young);stick;dog(ownership=his@1);mouth(ownership=his@2)|1~grabbing~2;3~is holding~2;2~in~4|Resolve whether both 'his' references denote the boy or the dog's mouth; caption suggests dog mouth.
+T034|men(count=Two&action=are sitting);steps;building(type=city)|1~on~2;2~in front of~3|
+T035|man;woman;hearts(state=tatooed&ownership=their@1);wrists(ownership=their@2)|1~show~3;2~show~3;3~on~4|
+T036|dogs(count=two&action=play together)||
+T037|man(action=waves);camera;greenhouse section;store(type=farm products)|1~to~2;1~from inside~3;3~of~4|
+T038|man(action=standing);boat@1;boat@2(reference=another&location=close by);stick(material=bamboo)|1~on~2;1~is pulling~3;1~with~4|
+T039|person(action=hanging);cliff;rope|1~off of~2;1~on~3|
+T040|boys(age=Young&action=wading);caps(color=blue&type=swim)|1~in~2|
+T041|man(action=surfing);wetsuit|1~in~2|
+T042|snowboarder(action=flies);air;ramp(size=large&material=snow)|1~through~2;1~after leaving~3|
+T043|boy(action=runs away);top(type=tank&color=yellow);wave(state=crashing)|1~in~2;1~runs away from~3|
+T044|person(action=poses);snow|1~in~2|
+T045|person(action=walks);water(color=blue-green&quantity=some);rail|1~by~2;1~holding~3|
+T046|player(role=baseball);ball|1~hitting~2|
+T047|father(action=are playing);child(action=are playing);pool|1~in~3;2~in~3|
+T048|person;earrings;hat(material=feathered)|1~wearing@1~2;1~is wearing~3|
+T049|boy;scooter|1~on~2|
+T050|men(count=Two&action=are sitting next to each other);machine(type=vending)|1~near to~2|
+T051|group;children(type=school&action=walking around outside);uniforms(ownership=their)|1~of~2;2~in~3|
+T052|dog(size=little&action=running);tongue(ownership=his&action=hanging out)|1~with~2|
+T053|player;ball(type=soccer);field(surface=grass)|1~is kicking~2;1~on~3|
+T054|dog(color=brown&color=black&action=lies);snow;vest(color=orange)|1~in~2;1~with~3|
+T055|man(action=floating);girl(size=small&action=floating);innertube|1~on~3;2~on~3|
+T056|photo(capture=Time lapse);children(count=two&action=playing);pool;water|1~of@1~2;2~in~3;3~of@2~4|
+T057|child(action=is walking);clothes(season=winter);street|1~in~2;1~along~3|
+T058|People;middle;street(type=city);buildings(size=large)|1~in~2;2~of~3;1~surrounded by~4|
+T059|German Shepherd(action=is running);stick;mouth(ownership=its)|1~with~2;2~in~3|
+T060|man(identity=Asian&action=is cooking);dish(state=on fire);kitchen(type=commercial style)|1~on@1~2;1~in~3|Preserve the caption's awkward 'cooking on dish'; do not silently rewrite it or infer ethnicity visually.
+T061|man@1;shirt(color=blue);man@2;coat(color=gray);cups|1~with@1~2;3~with@2~4;1~holding~5;3~holding~5|Does 'holding cups' apply to both men? Check attachment and visible hands.
+T062|man(age=young&action=is dressed up like Jack Sparrow);eyes(color=brown);Jack Sparrow|1~with~2;1~like~3|Jack Sparrow is a named comparison referent, not an extra pictured person; eye color is uncertain visually.
+T063|Rider(action=jumps);snowmobile(height=high);area(location=rural)|1~jumps~2;1~in~3|High may modify the jump event; retain as a caption-scoped property for human review.
+T064|woman;hair(color=brown);shirt(color=purple);purse(color=white)|1~with~2;1~is wearing~3;1~is wearing~4|
+T065|lady(age=older&action=looks out over);clothes(season=winter);balcony(color=white)|1~dressed in~2;1~looks out over~3|
+T066|people(count=Two&action=are hiking);hill(surface=grassy)|1~up~2|
+T067|Children(action=smiling&action=making faces);camera|1~to~2|Faces is part of the idiom 'making faces', not a separately asserted face object.
+T068|Pug dog(action=is standing up on two legs&action=looking);legs(count=two);wall(material=stone)|1~on~2;1~over~3|
+T069|Boy(action=jumping up);shirt(color=orange);pants(pattern=camouflage)|1~in~2;1~in~3|
+T070|men(count=Two);bike(type=dirt);one(action=is falling off);puddle(material=mud)|1~riding~2;3~into~4|The anaphoric 'one' is one of the two men; explicit coreference remains a human interpretation.
+T071|man;boy(size=little&action=how to ride);bicycle(color=blue)|1~is showing~2;2~ride~3|
+T072|toddler(age=young&action=plays);bathtub;bubbles;suds|1~in~2;2~with~3;2~with~4|
+T073|dog(color=black);ball(color=blue&color=white);mouth(ownership=its)|1~is carrying~2;2~in~3|
+T074|dog(color=brown&color=black&action=is jumping);ring;fire|1~through~2;2~of~3|
+T075|dogs(count=Two&action=playing);field|1~in~2|
+T076|dog(action=jumps up);beach;rocks;foreground|1~on~2;3~in~4|
+T077|climber(type=rock&action=is hanging);suit(type=Santa);strand;lights(type=Christmas)|1~wearing~2;1~from~3;3~of~4|
+T078|dog(action=running);snow|1~through~2|
+T079|children(clothing=Similarly dressed&action=are playing soccer);field(surface=rocky);building|1~in@1~2;2~in front of~3|
+T080|baby(action=swimming);girl(size=small);pool(color=blue)|1~being held by~2;1~underwater in~3|Confirm who is swimming and the underwater scope; the caption attachment is ambiguous.
+T081|man;helmet(color=black@1);pants(color=black@2);shirt(color=black@2);skateboard(ownership=his);park|1~wearing~2;1~wearing~3;1~wearing~4;1~rides~5;1~in~6|Second black scopes over pants and shirt; human should confirm both clothes.
+T082|girls(count=three&clothing=well dressed);one(action=kissing);other;third(action=leaning back)|2~kissing~3|One/other/third are anaphoric members of the group; kiss and lean roles need image-grounded resolution.
+T083|man(clothing=shirtless&action=rock climbs)||
+T084|girl(age=Little&action=skis);slope|1~on~2|
+T085|boy(age=young@1);jacket@1(color=red);girl(age=young@2);jacket@2(color=pink);stairs|1~in@1~2;3~in@2~4;1~are climbing~5;3~are climbing~5|Caption-only boy/girl mapping; preserve uncertain image judgment, never infer identity from jacket colors.
+T086|child(action=standing);fence(type=chain&weight=heavy);dock|1~on~2;1~at~3|
+T087|girls(count=two&action=sitting);table@1;menus;waiter(action=stands);table@2|1~at@1~2;1~reading~3;4~at@2~5|Two textual table mentions may corefer; span-level mentions remain distinct.
+T088|boy(age=young);pirate;sign;skull;crossbones|1~dressed like~2;1~is holding~3;3~with~4;3~with~5|Pirate is a costume comparison, not a second pictured person.
+T089|dog(action=jumps);ball;field(size=large)|1~to catch~2;1~in~3|To catch expresses intent, not proof of successful possession.
+T090|girl(size=little&action=is carefully coloring in);pictures;book(type=coloring@2)|1~coloring in~2;2~of~3|
+T091|picture;somebody;water(color=blue)|1~of~2;2~under~3|
+T092|woman(clothing_color=white&action=wearing white&action=jumps up);ball;match(type=tennis)|1~to hit~2;1~during~3|To hit is intent rather than completed contact.
+T093|dogs(count=Three&action=running);fence;snow|1~towards~2;1~in~3|
+T094|kid(age=young);patch(type=eye);bandanna(color=bright colored)|1~wears~2;1~wears~3|
+T095|man(action=curled up);shirt(color=red&style=sleeveless);door|1~in@1~2;1~in front of~3|
+T096|dogs(count=Two&color=black&color=white&action=running);field|1~in~2|Color conjunction has no independent binding contrast.
+T097|person(action=seating);raincoat(color=yellow);cliff|1~in~2;1~on~3|Preserve original 'seating' wording; do not silently repair the source caption.
+T098|dog(color=white&color=brown&action=appears to be walking);water|1~on~2|Appears to be walking must retain its hedge; do not assert literal walking on water.
+T099|women(count=Two);table(type=picnic)|1~next to~2|
+SV00|dog@1(color=brown);dog@2(color=black);sand|1~is chasing~2;1~on~3;2~on~3|
+SV01|sheep;dog|1~chases~2|
+SV02|dog(size=little);Chihuahua|1~chases~2|Breed and identity mapping remains uncertain visually; parse is caption-only.
+ST00|dog(coat=woolly);Doberman;beach|1~chases~2;1~on~3;2~on~3|Exact breed is not independently confirmed; retain uncertain source judgment.
+ST01|dog@1;dog@2(reference=another)|1~chases~2|Indefinite roles have no distinct identity descriptions; reversed caption is equivalent and excluded.
+ST02|boy(age=young);gull;beach|1~chasing~2;1~on~3;2~on~3|
+ST03|dog@1(color=Brown);dog@2(color=black);snow|1~chasing~2;1~through~3;2~through~3|
+ST04|dog@1(size=large);dog@2(size=small);sand|1~chases~2;1~on~3;2~on~3|
+ST05|dog@1;dog@2(reference=another)|1~chases~2|Indefinite roles have no distinct identity descriptions; reversed caption is equivalent and excluded.

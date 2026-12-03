@@ -1,5 +1,9 @@
 # 语义数据协议 semantic-v1
 
+2026-10-30：[独立准备完成与真人接手](reports/human-review-ready-20261030.md)。139组文本解析草稿和完整独立模型预测已交付，val33/train106统一审核入口为start-human-review.cmd；207项206通过1跳过。现在等待真人判断、独立复核和覆盖签核；正式训练/评测仍须人工数据到位后由agent继续。旧报告中的“原130组解析未补”已被本次草稿交付替代，不表示human金标已完成。
+2026-10-29最新修复见[修复与补充验收](reports/assistant-repair-20261029.md)：工具两项漏洞和T085退回已处理；基础助手筛选现为val23组44变体、train85组137变体，另有方向补充val2/train3。新候选及预测是原始模型输出的规则重放，不是重跑模型或人工金标；原130组完整解析与正式核验/实验仍未完成。
+2026-10-29实施更新：本地语言生成已实现并补空字段拒绝/源码快照，真实新val30组和独立train100组候选已生成。新增prepare-semantic-train、export-semantic-train、merge-semantic-reviews、audit-semantic-review与export-generation-parsing，均注册并实测；具体命令/真实审核门槛见[真人交接](handoff-human-v2.md)及[补全记录](reports/research-v2-completion-20261029.md)。下文2026-10-27进度描述保留为历史，协议及源图划分边界继续适用。
+
 更新日期：2026-10-27。数据校验、试点抽样、审核页、冻结和评分CLI已实现，详见[新版A交接](handoff-a-v2.md)。本地已有30张val源图任务及8条助手原句预审，没有独立人工金标或语言变体。本地语言模型生成器仍待B实现。旧图片清单及检索qrels继续使用原格式。
 
 ## 1. 目录、划分与角色

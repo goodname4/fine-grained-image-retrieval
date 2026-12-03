@@ -4,7 +4,8 @@
 <style>
 body{margin:0;background:#f4f6f8;color:#1d2939;font:16px/1.55 system-ui,sans-serif}header{padding:20px 28px;background:#14293d;color:white}h1{font-size:24px;margin:0}header p{margin:6px 0;font-size:14px}.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:16px 28px;background:white;position:sticky;top:0;z-index:1}button,select{font:inherit;border:1px solid #96a9ba;border-radius:6px;padding:7px 12px;background:white;cursor:pointer}button.primary{background:#126b76;color:white}main{padding:20px 28px;display:grid;grid-template-columns:minmax(280px,42%) 1fr;gap:24px;align-items:start}img{max-width:100%;max-height:540px;object-fit:contain;background:#e1e7eb}article{background:white;padding:18px;border-radius:8px}textarea{width:100%;height:620px;box-sizing:border-box;font:13px/1.5 Consolas,monospace;padding:12px;border:1px solid #96a9ba;border-radius:6px}code{overflow-wrap:anywhere}small{color:#526475}#message{color:#9d2a16;white-space:pre-wrap}.caption{font-size:19px}details{padding:12px 28px;background:#e9f0f4}summary{cursor:pointer}ol{max-width:1000px}@media(max-width:850px){main{grid-template-columns:1fr}textarea{height:540px}}
 </style>
-<header><h1>组合语义 · 验证集试点审核</h1><p>原句、解析、变体与图像证据分开核验。草稿不能用于训练或正式评测。</p></header>
+<style>article{min-width:0;overflow-wrap:anywhere}#hash{display:block;overflow-wrap:anywhere}input{max-width:100%;box-sizing:border-box}#human-items section{min-width:0}#human-items select{max-width:100%;margin:4px}</style>
+<header><h1>组合语义 · 图文审核</h1><p>逐项核验原句、解析、变体与图像证据。助手建议与人工审核分别保留。</p></header>
 <div class="bar"><label>成员 <select id="owner"><option value="">全部</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label><button id="prev">上一组</button><span id="position"></span><button id="next">下一组</button><button id="save">保存本组编辑</button><button class="primary" id="export">导出全部 JSONL</button><label>导入 JSONL <input type="file" id="import" accept=".jsonl,.json"></label><span id="message" role="status"></span></div>
 <details><summary>审核规则与字段填写说明</summary><ol>
 <li>先看图片核验原句，填写 source_visual_label；不明确时保留 uncertain，说明原因。</li>
@@ -15,22 +16,53 @@ body{margin:0;background:#f4f6f8;color:#1d2939;font:16px/1.55 system-ui,sans-ser
 <li>同义句必须保持对象身份、数量、属性归属、关系和否定范围；最小编辑一次只改一个条件。无法适用的现象应记录排除原因，不能强造。</li>
 <li>导出不会自动改变审核状态；浏览器刷新不会保留未下载的工作。导出后用 validate-semantics 校验，再交独立复核。详见仓库 docs/semantic-data.md 和 docs/handoff-a-v2.md。</li>
 </ol></details>
-<main><article><div id="identity"></div><img id="image" alt="源图"><p class="caption" id="caption"></p><small id="hash"></small><p id="assignment"></p></article><article><label for="editor">本组语义记录（JSON）</label><textarea id="editor" spellcheck="false"></textarea></article></main>
+<main><article><div id="identity"></div><img id="image" alt="源图"><p class="caption" id="caption"></p><small id="hash"></small><p id="assignment"></p><div id="parse-view"></div></article><article>
+<label>真实审核姓名 <input id="human-name" autocomplete="name"></label>
+<label>阶段 <select id="human-stage"><option value="initial">人工初标</option><option value="independent">独立复核</option><option value="adjudication">第三人争议裁决</option></select></label>
+<p><label>我的看图依据与意见 <textarea id="human-notes" style="height:100px" placeholder="填写自己从图片中确认的事实、不确定之处和修改理由"></textarea></label></p>
+<div id="human-items"></div>
+<p><button id="apply-human" class="primary">记录本组人工审核</button> <button id="reset-human">重置本组审核表单</button></p>
+<p><small>每项都需主动选择和确认；记录后仍须导出。独立复核出现标签分歧会自动保留争议，须第三人裁决。</small></p>
+<details style="padding:0"><summary>修改解析或查看完整记录（JSON）</summary><label for="editor">修改后先点“保存本组编辑”，再填写上面的人工表单。</label><textarea id="editor" spellcheck="false"></textarea></details></article></main>
 <script>
+__SEMANTIC_REVIEW_LOGIC__
 "use strict";
 const entries=__SEMANTIC_DATA__;
-let visible=[],position=0,dirty=false;
+let visible=[],position=0,dirty=false,formDirty=false,currentOwner='';
 const el=id=>document.getElementById(id);
 function message(value){el('message').textContent=value;}
-function save(){if(!visible.length)return true;try{const item=entries[visible[position]],r=JSON.parse(el('editor').value);for(const key of ['sample_id','source_image_id','source_query_id','text','split','group_id','scene_group_id']){if(r[key]!==item.record[key])throw Error('禁止修改来源字段：'+key);}if(JSON.stringify(item.record)!==JSON.stringify(r)){item.record=r;dirty=true;message('本组已保存到内存，请导出文件。');}return true;}catch(e){message(e.message);return false;}}
-function show(){const item=entries[visible[position]],r=item.record;el('position').textContent=`${position+1} / ${visible.length}`;el('identity').textContent=r.sample_id;el('caption').textContent=r.text;el('image').src=item.image;el('hash').textContent='图片 SHA-256：'+item.image_sha256;el('assignment').textContent=`初标分配：${r.assigned_to||'未分配'}；独立复核：${r.independent_reviewer||'未分配'}；状态：${r.review.status}`;el('editor').value=JSON.stringify(r,null,2);el('prev').disabled=position===0;el('next').disabled=position===visible.length-1;}
-function filter(){visible=entries.map((x,i)=>i).filter(i=>!el('owner').value||entries[i].record.assigned_to===el('owner').value);position=0;el('editor').disabled=!visible.length;el('save').disabled=!visible.length;if(!visible.length){el('prev').disabled=true;el('next').disabled=true;el('position').textContent='0 / 0';el('editor').value='';message('该成员无任务');return;}show();}
-el('owner').addEventListener('change',()=>{if(save())filter();});
-el('prev').addEventListener('click',()=>{if(save()&&position>0){position--;show();}});
-el('next').addEventListener('click',()=>{if(save()&&position<visible.length-1){position++;show();}});
-el('save').addEventListener('click',save);
-el('export').addEventListener('click',()=>{if(!save())return;const blob=new Blob([entries.map(x=>JSON.stringify(x.record)).join('\n')+'\n'],{type:'application/x-ndjson;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='semantic-review-'+new Date().toISOString().replace(/[:.]/g,'-')+'.jsonl';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);dirty=false;message('已导出；请使用 Python 校验器检查。');});
-el('import').addEventListener('change',async()=>{try{const file=el('import').files[0];if(!file)return;const rows=(await file.text()).split(/\r?\n/).filter(x=>x.trim()).map(x=>JSON.parse(x));const byId=new Map(rows.map(r=>[r.sample_id,r]));if(rows.length!==entries.length||byId.size!==entries.length)throw Error('导入必须包含全部且不重复的样本');for(const item of entries){const r=byId.get(item.record.sample_id);if(!r)throw Error('样本 ID 不一致');for(const key of ['source_image_id','source_query_id','text','split','group_id','scene_group_id'])if(r[key]!==item.record[key])throw Error('来源字段不一致：'+key);}for(const item of entries)item.record=byId.get(item.record.sample_id);dirty=true;filter();message('已导入；仍需校验器和独立复核。');}catch(e){message(e.message);}});
+function save(){if(!visible.length)return true;try{const item=entries[visible[position]],r=JSON.parse(el('editor').value);SemanticHumanReview.assertSource(item.record,r);if(JSON.stringify(item.record)!==JSON.stringify(r)){item.record=r;dirty=true;message('本组已保存到内存，请导出文件。');}return true;}catch(e){message(e.message);return false;}}
+function node(tag,text){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;}
+function confirmation(parent,key,text){const label=node('label'),check=node('input'),p=node('p');check.type='checkbox';check.dataset.confirm=key;label.append(check,document.createTextNode(text));p.append(label);parent.append(p);}
+function options(parent,key,values){const select=node('select');select.dataset.choice=key;select.append(new Option('请选择',''));for(const [value,label] of values)select.append(new Option(label,value));parent.append(select);}
+function humanForm(r){const container=el('human-items');container.replaceChildren();
+ container.append(node('p','当前原句建议：'+r.source_visual_label+'；请自行核验。'));
+ options(container,'source',[['supported','原句被图片支持'],['uncertain','原句仍不确定']]);confirmation(container,'source','我已核验原句');confirmation(container,'parsing','我已检查对象、属性归属、有向关系和解析中的问题');
+ r.variants.forEach((v,i)=>{const card=node('section');card.style='border-top:1px solid #ccd6df;padding:12px 0';card.append(node('strong',v.id+' · '+v.type),node('p',v.text),node('small','助手/已有判断：'+v.visual_label+'；自然性：'+v.naturalness));
+  options(card,'visual:'+v.id,[['supported','图片支持'],['contradicted','图片反驳'],['uncertain','不确定'],['not_applicable','不适用']]);options(card,'natural:'+v.id,[['acceptable','表达自然'],['unacceptable','表达不自然'],['uncertain','自然性不确定']]);confirmation(card,'variant:'+v.id,'我已逐项核验这个变体');
+  const remove=node('button','移除并记录排除理由');remove.type='button';remove.onclick=()=>{try{if(!save())return;const reason=prompt('填写自己的排除理由；关联组件会一起保留到排除记录中。');if(reason===null)return;const updated=SemanticHumanReview.exclude(entries[visible[position]].record,v.id,el('human-name').value,reason,new Date().toISOString());entries[visible[position]].record=updated;dirty=true;show();message('已移到本组排除记录；请继续核验并导出。');}catch(e){message(e.message);}};card.append(remove);container.append(card);});
+ r.units.forEach(u=>{const block=node('section');block.append(node('p',u.id+'：'+u.text),node('p','关联错误组件：'+u.foil));confirmation(block,'unit:'+u.id,'我已检查这个组件及其关联的同一次编辑');container.append(block);});
+ const view=el('parse-view');view.replaceChildren(node('strong','解析草稿'));
+ for(const e of r.entities)view.append(node('p',e.id+' · '+e.head+' '+e.attributes.map(a=>a.name+'='+a.value).join('；')));
+ for(const rel of r.relations)view.append(node('p',rel.id+' · '+rel.subject+' → '+rel.predicate+' → '+rel.object));
+ const questions=r.assistant_parsing_revision?.questions_for_human||[];for(const q of questions)view.append(node('p','待人工判断：'+q));
+ el('human-notes').value='';formDirty=false;
+}
+function show(){const item=entries[visible[position]],r=item.record;el('position').textContent=`${position+1} / ${visible.length}`;el('identity').textContent=r.sample_id;el('caption').textContent=r.text;el('image').src=item.image;el('hash').textContent='图片 SHA-256：'+item.image_sha256;const disputes=[r,...r.variants,...r.units].reduce((n,x)=>n+(x.review.disputes||[]).length,0);el('assignment').textContent=`初标分配：${r.assigned_to||'未分配'}；独立复核：${r.independent_reviewer||'未分配'}；状态：${r.review.status}；未解决争议：${disputes}`;el('editor').value=JSON.stringify(r,null,2);el('prev').disabled=position===0;el('next').disabled=position===visible.length-1;humanForm(r);}
+function filter(){currentOwner=el('owner').value;visible=entries.map((x,i)=>i).filter(i=>!currentOwner||entries[i].record.assigned_to===currentOwner);position=0;for(const id of ['editor','save','apply-human','reset-human'])el(id).disabled=!visible.length;if(!visible.length){el('prev').disabled=true;el('next').disabled=true;el('position').textContent='0 / 0';el('editor').value='';el('human-items').replaceChildren();el('parse-view').replaceChildren();message('该成员无任务');return;}show();}
+function canNavigate(){if(formDirty){message('人工表单尚未记录：请先点记录本组人工审核，或重置本组表单。');return false;}return save();}
+el('owner').addEventListener('change',()=>{if(canNavigate())filter();else el('owner').value=currentOwner;});
+el('prev').addEventListener('click',()=>{if(canNavigate()&&position>0){position--;show();}});
+el('next').addEventListener('click',()=>{if(canNavigate()&&position<visible.length-1){position++;show();}});
+el('save').addEventListener('click',()=>{if(save())show();});
+el('reset-human').addEventListener('click',()=>{humanForm(entries[visible[position]].record);message('本组人工表单已重置，已有记录保留。');});
+el('human-items').addEventListener('change',()=>{formDirty=true;dirty=true;});el('human-notes').addEventListener('input',()=>{formDirty=true;dirty=true;});
+el('apply-human').addEventListener('click',()=>{try{if(!save())return;const r=entries[visible[position]].record,input={name:el('human-name').value,stage:el('human-stage').value,notes:el('human-notes').value,date:new Date().toISOString(),confirmed:[],variants:{}};
+ for(const check of el('human-items').querySelectorAll('input[data-confirm]'))if(check.checked)input.confirmed.push(check.dataset.confirm);
+ const choices=new Map(Array.from(el('human-items').querySelectorAll('select[data-choice]'),s=>[s.dataset.choice,s.value]));input.sourceLabel=choices.get('source');for(const v of r.variants)input.variants[v.id]={visual:choices.get('visual:'+v.id),naturalness:choices.get('natural:'+v.id)};
+ entries[visible[position]].record=SemanticHumanReview.apply(r,input);dirty=true;show();message('已记录实际人工审核及旧意见；请导出JSONL。存在争议时仍须裁决。');}catch(e){message(e.message);}});
+el('export').addEventListener('click',()=>{if(!canNavigate())return;const blob=new Blob([entries.map(x=>JSON.stringify(x.record)).join('\n')+'\n'],{type:'application/x-ndjson;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='semantic-review-'+new Date().toISOString().replace(/[:.]/g,'-')+'.jsonl';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);dirty=false;message('已导出；请使用 Python 校验器检查。');});
+el('import').addEventListener('change',async()=>{try{if(!canNavigate())return;const file=el('import').files[0];if(!file)return;const rows=(await file.text()).split(/\r?\n/).filter(x=>x.trim()).map(x=>JSON.parse(x));const byId=new Map(rows.map(r=>[r.sample_id,r]));if(rows.length!==entries.length||byId.size!==entries.length)throw Error('导入必须包含全部且不重复的样本');for(const item of entries){const r=byId.get(item.record.sample_id);if(!r)throw Error('样本 ID 不一致');SemanticHumanReview.assertSource(item.record,r);}for(const item of entries)item.record=byId.get(item.record.sample_id);dirty=true;filter();message('已导入；仍需校验器和独立复核。');}catch(e){message(e.message);}});
 el('editor').addEventListener('input',()=>{dirty=true;});
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
 filter();

@@ -1,0 +1,7 @@
+# 正式 test 剩余 75 组真人复核入库
+
+2026-12-01，B 在当前会话提交确认：“已经真人确认完毕，准确无误，写成真人复核入库”。该确认对应上一轮完成的剩余 75 组逐项底稿，覆盖 75 张原图与原句、232 条候选和 7 个组件。Codex 将确认后的判断写入真人看图复核记录，逐项保留 A 的意见、复核判断、源图摘要和助手底稿来源。 [确认回执](../../artifacts/c-v2/released-pilot-20261201-v1/formal-test-b-remaining75-human-intake-20261201-v1/confirmation.json) · [75 组真人逐项记录](../../artifacts/c-v2/released-pilot-20261201-v1/formal-test-b-remaining75-human-intake-20261201-v1/visual-reviews.human.jsonl) · [助手底稿](research-v2-test-b-remaining75-20261201.md)
+
+本次新增 75 组，既有 25 组逐条保留。100 组工作稿都有真人看图证据，合并冲突为 0，源图字节与草稿结构校验通过。新增批次中与 A 有标签或处置分歧的 19 组保留原判，等待裁决。新逐项记录 SHA-256 为 2923f20eecbcb5d8750543d016f746c1aa73ecaf460142bf5449fc3e2acd1810，新工作稿 SHA-256 为 cd1638e366593f105600e793a939cb2c075a97d081bf6de005d96366c53493ab。 [新版工作稿](../../artifacts/c-v2/released-pilot-20261201-v1/formal-test-b-remaining75-human-intake-20261201-v1/merged/samples.work.jsonl) · [入库回执](../../artifacts/c-v2/released-pilot-20261201-v1/formal-test-b-remaining75-human-intake-20261201-v1/intake.json) · [合并回执](../../artifacts/c-v2/released-pilot-20261201-v1/formal-test-b-remaining75-human-intake-20261201-v1/merged/merge.json)
+
+正式用途审计为 0/100。既有分工记录保留，新增批次仍需绑定每组的实际初标人与复核人并核对结构化解析。若 B 是实际初标人，该组应由另一位真人担任独立复核人。分歧完成处置后才能冻结正式 test，A-V2-05 保持 WAITING_HUMAN。 [正式用途审计](../../artifacts/c-v2/released-pilot-20261201-v1/formal-test-b-remaining75-human-intake-20261201-v1/coverage-audit/coverage.json) · [任务板](../research-v2-tasks.md)

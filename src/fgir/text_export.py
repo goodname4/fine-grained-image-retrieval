@@ -18,7 +18,7 @@ def encode_texts(encoder, texts, batch_size=64):
 
 
 def export_text_lora(checkpoint_path, model_dir, index_path, protocol_path, output, *,
-                     semantic_protocol=None, device="cpu", batch_size=64, experiment_id=None):
+                     semantic_protocol=None, device="cpu", batch_size=64, experiment_id=None, parsing_predictions=None):
     """Encode real texts, bind portable artifacts and export complete rankings.
 
     Development checkpoints produce explicitly nonformal artifacts only; semantic
@@ -36,6 +36,9 @@ def export_text_lora(checkpoint_path, model_dir, index_path, protocol_path, outp
     check_raw_index(index, encoder.metadata, candidates, protocol["split"])
     mode = checkpoint["training_config"]["mode"]
     semantic = None
+    parses, parser_provenance = {}, None
+    if parsing_predictions is not None and semantic_protocol is None:
+        raise ValueError("parser predictions require a frozen semantic protocol")
     if semantic_protocol is not None:
         from .semantic_evaluation import load_semantic_protocol
         if mode != "formal":
@@ -48,6 +51,10 @@ def export_text_lora(checkpoint_path, model_dir, index_path, protocol_path, outp
         if (protocol["split"] == "val" and checkpoint["provenance"].get("semantic_protocol_sha256")
                 != file_digest(semantic_protocol)):
             raise ValueError("checkpoint selected against a different semantic validation protocol")
+        if parsing_predictions is not None:
+            from .semantic_parsing import load_parsing_predictions
+            parses, parser_provenance = load_parsing_predictions(parsing_predictions, gold,
+                semantic["source_manifest_sha256"], semantic["data_kind"])
     experiment_id = experiment_id or (checkpoint["method"] + ("-no-relation" if
                          checkpoint["training_config"].get("include_relations") is False else ""))
     if not isinstance(experiment_id, str) or not experiment_id.strip():
@@ -100,6 +107,8 @@ def export_text_lora(checkpoint_path, model_dir, index_path, protocol_path, outp
                 predictions.append({"sample_id": sample["sample_id"], "scores": dict(zip(ids, map(float, scores))),
                                     "rankings": {vid: [h["image_id"] for h in row] for vid, row in
                                                  zip([vid for vid in ids if vid in eligible], ranks)}})
+                if parses:
+                    predictions[-1]["parsing"] = parses[sample["sample_id"]]
             score_run = {"schema_version": "fgir-semantic-scores-v1", "run_id": run["run_id"] + "-semantics",
                          "method": checkpoint["method"], "seed": checkpoint["seed"],
                          "protocol_sha256": file_digest(semantic_protocol), "data_kind": semantic["data_kind"],
@@ -110,13 +119,15 @@ def export_text_lora(checkpoint_path, model_dir, index_path, protocol_path, outp
                                    "retrieval_receipt_sha256": run["retrieval_receipt_sha256"],
                                    "semantic_dataset_sha256": run["semantic_dataset_sha256"]},
                          "predictions": predictions}
+            if parser_provenance is not None:
+                score_run["parsing_predictor"] = parser_provenance
             write_json(target / "semantic-scores.json", score_run)
             from .semantic_evaluation import evaluate_semantics
             evaluate_semantics(semantic_protocol, target / "semantic-scores.json", target / "semantic-evaluation", bootstrap_samples=0)
         write_json(target / "export.json", {"mode": mode, "data_kind": protocol["data_kind"],
                     "code": revision, "text_lora_sha256": checkpoint["text_lora_sha256"],
                     "receipt_sha256": file_digest(target / "receipt.json"),
-                    "parsing": "not supplied; B predictions required", "formal_result": mode == "formal"})
+                    "parsing": parser_provenance or "not supplied; B predictions required", "formal_result": mode == "formal"})
     return {"output": str(output), "mode": mode, "run": str(Path(output) / "run.json"),
             "text_lora_sha256": checkpoint["text_lora_sha256"],
             "retrieval_receipt_sha256": file_digest(Path(output) / "receipt.json")}

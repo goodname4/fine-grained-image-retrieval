@@ -1,0 +1,9 @@
+{
+  "historical_archive": "dist\\fgir-assistant-reviewed-20261029-v3.zip",
+  "historical_archive_sha256": "3950ac499cb6d73ab839be88416cab68bcb55d69a78f012f4f1e2ec52f69b3d3",
+  "files": {
+    "data/semantic/pilot-val-parsing-predictions-v4/predictions.json": "570cc0a02c6b63fc617b4d3f934520973c3902c119055139c5a13cea1247456e",
+    "data/semantic/train-parsing-predictions-v3/predictions.json": "027ee674180aa4f73add17b4307d82e660ea0b6c2237b15ac9672e8f89179df2"
+  },
+  "notice": "Expected bytes taken from the previously verified immutable v3 package manifest, before authored caption curation."
+}

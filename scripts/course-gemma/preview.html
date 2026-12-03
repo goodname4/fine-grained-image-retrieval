@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>细粒度图文检索 · NLP5组</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #142538; background: #f4f6f5; font: 16px/1.6 system-ui, 'Microsoft YaHei', sans-serif; }
+    main { max-width: 1240px; margin: auto; padding: 54px 30px 44px; }
+    header { padding: 31px 36px; border: 1px solid #d5dfdc; border-radius: 20px; background: #fff; }
+    .team { margin: 0; color: #4a5c6b; font-size: .94rem; }
+    h1 { margin: 7px 0 4px; line-height: 1.25; font-size: clamp(2rem, 5vw, 3.3rem); letter-spacing: -.03em; }
+    .research { margin: 10px 0 16px; color: #425b53; }
+    .model { margin: 0; color: #286058; font-weight: 700; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0 0; }
+    .metrics div { background: #eaf1ed; border-radius: 12px; padding: 10px 16px; }
+    dt { color: #425b53; font-size: .86rem; }
+    dd { margin: 0; font-weight: 720; font-size: 1.65rem; font-variant-numeric: tabular-nums; }
+    section { margin-top: 24px; }
+    .toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    label { font-weight: 700; }
+    select { max-width: 100%; padding: 10px 34px 10px 12px; border: 1px solid #9aada6; border-radius: 9px; background: #fff; color: inherit; font: inherit; }
+    select:focus-visible, a:focus-visible { outline: 2px solid #0c6659; outline-offset: 3px; }
+    .results { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+    .results li { padding: 10px; min-width: 0; border: 1px solid #d5dfdc; border-radius: 13px; background: #fff; }
+    .results img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 7px; background: #e8eeeb; }
+    .result-label { display: flex; justify-content: space-between; margin: 8px 0 2px; gap: 6px; font-size: .9rem; font-variant-numeric: tabular-nums; }
+    small { display: block; font-size: .72rem; color: #4a5c6b; overflow-wrap: anywhere; }
+    footer { margin-top: 24px; padding: 15px 0 0; border-top: 1px solid #d5dfdc; color: #4a5c6b; }
+    footer p { margin: 6px 0; }
+    a { color: #0f6054; }
+    [hidden] { display: none !important; }
+    @media (max-width: 850px) { .results { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 540px) { main { padding: 18px 14px; } header { padding: 20px; } .metrics { grid-template-columns: 1fr; gap: 6px; } .metrics div { display: flex; justify-content: space-between; align-items: center; gap: 8px; } dd { font-size: 1.25rem; } .results { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="team">{{TEAM}}</p>
+      <h1>细粒度图文检索</h1>
+      <p class="research">本组研究比较 CLIP 文本 LoRA 的四种监督方式，考察属性绑定、关系方向和同义改写。<a href="docs/reports/research-v2-formal-test-20261201.md">查看 LoRA 实验结果</a></p>
+      <p class="model">公开模型演示 · Google DeepMind EmbeddingGemma 2</p>
+      <dl class="metrics">
+        <div><dt>英文验证集首图命中率</dt><dd>{{VAL}}</dd></div>
+        <div><dt>英文测试集首图命中率</dt><dd>{{TEST}}</dd></div>
+        <div><dt>每个划分的图库</dt><dd>1,000 张</dd></div>
+      </dl>
+    </header>
+    <section aria-label="检索结果回放">
+      <div class="toolbar">
+        <label for="examples">检索回放</label>
+        <select id="examples">{{OPTIONS}}</select>
+      </div>
+      {{RESULTS}}
+    </section>
+    <footer>
+      <p>这里回放真实检索的前五张图。相似度用于排列结果。</p>
+      <p>输入新查询时，双击 <strong>install.cmd</strong>，安装完成后双击 <strong>start-course-demo.cmd</strong>。 <a href="00-提交说明.md">提交与使用说明</a></p>
+    </footer>
+  </main>
+  <script>
+    const examples = document.getElementById('examples');
+    const resultGroups = document.querySelectorAll('.results');
+    examples.addEventListener('change', () => {
+      resultGroups.forEach(group => { group.hidden = group.id !== examples.value; });
+    });
+  </script>
+</body>
+</html>

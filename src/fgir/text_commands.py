@@ -11,6 +11,7 @@ def add_commands(commands):
     export.add_argument("--device", default="cpu", choices=("cpu", "cuda", "auto"))
     export.add_argument("--batch-size", type=int, default=64)
     export.add_argument("--experiment-id")
+    export.add_argument("--parsing-predictions", help="independent pre-review parser predictions; never copy gold")
     validate = commands.add_parser("validate-text-lora", help="run C's independent val-only checkpoint callback")
     for name in ("checkpoint", "model-dir", "bundle", "val-protocol", "output"):
         validate.add_argument(f"--{name}", required=True)
@@ -41,7 +42,8 @@ def execute(args):
         from .text_export import export_text_lora
         return export_text_lora(args.checkpoint, args.model_dir, args.index, args.protocol, args.output,
                                 semantic_protocol=args.semantic_protocol, device=args.device,
-                                batch_size=args.batch_size, experiment_id=args.experiment_id)
+                                batch_size=args.batch_size, experiment_id=args.experiment_id,
+                                parsing_predictions=args.parsing_predictions)
     if args.command == "validate-text-lora":
         from .text_export import validate_text_lora_checkpoint
         return validate_text_lora_checkpoint(checkpoint_path=args.checkpoint, model_dir=args.model_dir,

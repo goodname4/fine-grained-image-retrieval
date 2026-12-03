@@ -1,10 +1,20 @@
 # D：本地检索演示与接入
 
+## 缩减范围 val 实测演示
+
+2026-12-01 已用真实 E0、N2 seed42 和 N3 seed42 通过离线查询、15 张真实 Top-5 图片、N2→E0→N3→N2 恢复和便携 JSON 验收。仓库根目录运行下列命令。 [性能与验收记录](reports/research-v2-released-pilot.md#本机离线演示验收)
+
+```powershell
+.\.venv-abcd-acceptance\Scripts\python.exe -m streamlit run app.py -- --config artifacts/c-v2/released-pilot-20261201-v1/demo-val/config.json --device cpu
+```
+
+2026-10-29本机新版本：双击`start-local-v2.cmd`，使用已实测的`configs/demo-local-v2.json`展示E0与真实两步N0-development。离线查询、真实10张结果图、切换恢复及独立资源包验证通过；当前资源包为`dist/fgir-v2-local-ready-20261029-v1.zip`。该压缩包对应当时的开发版，详见[补全报告](reports/research-v2-completion-20261029.md)。下述`start-v2.cmd`和旧配置保留原交接含义。
+
 research-v2（2026-10-28）：文本LoRA接入见[D新版报告](reports/d-v2-integration.md)，
 使用 `configs/demo-v2.json` 和独立 `.[demo,semantic-training]` 环境。双击根目录 `start-v2.cmd` 启动新版页面；自动选择本机可用设备。下文旧E0/E1/E2接口仍保留。
 界面按注册表检查真实制品，缺失模型只显示诊断，不作为可运行选项。
 
-新版已接入 text_lora、receipt/run-v2 和隔离模型缓存。当前本地演示配置为 E0 和 N0-development；后者只训练两步，不能作为正式 N0 成绩。正式 N1—N3 等待真实训练制品，页面仅显示通过检查的模型。
+历史开发配置包含 E0 和只训练两步的 N0-development，通过 text_lora、receipt/run-v2 和隔离模型缓存接入。页面按配置展示通过检查的模型。
 
 ## 安装与启动
 

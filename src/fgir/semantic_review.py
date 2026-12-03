@@ -24,7 +24,9 @@ def render_semantics(samples, bundle, data_root, output):
             shutil.copyfile(source, target / name)
             display.append({"record": row, "image": name, "image_sha256": file_digest(source)})
         payload = json.dumps(display, ensure_ascii=True).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
-        (target / "board.html").write_text(template.replace("__SEMANTIC_DATA__", payload), encoding="utf-8", newline="\n")
+        logic = Path(__file__).with_name("semantic-human-review.js").read_text(encoding="utf-8")
+        (target / "board.html").write_text(template.replace("__SEMANTIC_DATA__", payload).replace(
+            "__SEMANTIC_REVIEW_LOGIC__", logic), encoding="utf-8", newline="\n")
         write_json(target / "receipt.json", {"schema_version": "fgir-semantic-board-v1", "samples_sha256": file_digest(samples),
                    "audit": audit, "interpretation": "Source-only tasks may contain no parses or variants. Editing or exporting does not confer independent review."})
     return {"output": str(output), "board": str(Path(output) / "board.html"), **audit}

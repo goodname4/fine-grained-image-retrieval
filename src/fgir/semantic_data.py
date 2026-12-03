@@ -240,6 +240,8 @@ def validate_record(row, context, purpose="draft"):
     text(generator.get("name"), "generator name")
     for key in ("code_revision",):
         text(provenance.get(key), key)
+    if "source_snapshot_sha256" in provenance:
+        digest(provenance["source_snapshot_sha256"], "source_snapshot_sha256")
     if type(provenance.get("seed")) is not int:
         raise ValueError("generator seed must be an integer")
     for key in ("weights_sha256", "prompt_sha256"):
